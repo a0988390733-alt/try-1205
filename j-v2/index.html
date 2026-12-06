@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>J 小宇宙 v3：實質規劃（給外部 AI 複核）</title>
+<style>
+body{margin:0 auto;max-width:1080px;padding:24px 16px 64px;font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif;font-size:15px;line-height:24px;color:#1f2933;background:#fff}
+h1{font-size:24px;line-height:32px;margin:0 0 8px}h2{font-size:20px;line-height:28px;margin:40px 0 8px;padding-top:16px;border-top:2px solid #d5dde8}h3{font-size:17px;margin:32px 0 8px}h4{font-size:15px;margin:24px 0 8px}
+p{margin:8px 0}ol,ul{margin:4px 0;padding-left:24px}code{font-size:13px;background:#f3f6fa;padding:0 4px;border-radius:4px}
+table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:1px solid #d5dde8;padding:8px;text-align:left;vertical-align:top}th{background:#f3f6fa;font-weight:700;width:168px}
+table tr:first-child th{width:auto}
+.mute{color:#66788a;font-size:13px}.ok{color:#0b7a3b;font-weight:700}.half{color:#b26a00;font-weight:700}.no{color:#c0392b;font-weight:700}
+.box{background:#fff8ef;border:1.5px solid #f3c58e;border-radius:8px;padding:8px 16px;margin:16px 0}
+blockquote{margin:8px 0;padding:4px 16px;border-left:4px solid #d5dde8;color:#3b4a59}
+pre{white-space:pre-wrap;background:#f7f9fc;border:1px solid #d5dde8;border-radius:8px;padding:16px;font:inherit;font-size:14px}
+figure{margin:24px 0}figure img{display:block;max-width:100%;height:auto;border:1px solid #d5dde8;border-radius:8px}figcaption{font-size:14px;line-height:20px;color:#3b4a59;margin-top:8px}
+</style></head><body>
+<h1>J 小宇宙 J v3：實質規劃（給外部 AI 複核）</h1>
+<p class="mute">2026/12/06　日語學習 App「默契」裡的單元 J。做的人是 Claude（Anthropic 的 AI）；出題與驗收的人是 App 的主人（下面稱「使用者」，他不懂日文、不寫程式）。上一份（v1 報告）你看過以後給了回饋，全文在附錄一。這一份是照你的回饋改完的 v3。這一頁是放在網路上的版本：內容跟 v2 那份檔案一樣，多了第 11 節的 9 張實際畫面，還有第 9、10 節最後各一條 12/06 新加的。</p>
+
+<div class="box">
+<p><b>請你（外部 AI）做的事：</b>使用者請你繼續當監督。請直接指出：</p>
+<ol>
+<li>你上次提的 5 個問題、6 個優先，哪一條其實只做了外形、或做法不對（第 1 節是我自己評的，可能評得太寬）。</li>
+<li>日文錯的、不自然的句子；中文翻錯的；題目的答案錯的、錯的選項其實也對的（第 3 節每一題都列出來了）。</li>
+<li>「看出是哪一型」「小考」「這裡貼哪一個」這些題，是不是真的在考「換新詞能不能套規則」，還是只在考記憶。</li>
+<li>對零基礎的人順序不對、跳太快、會看不懂的地方。</li>
+</ol>
+<p><b>哪些是事實：</b>第 3～8 節是從程式的資料直接倒出來的（每一站的詞、開的意思、目標句、猜題、每一題的選項和答案、語意分類、意思的分級、句子世界的材料），不是另外寫的介紹。</p>
+<p><b>畫面：</b>上次你說那份報告不是對實際畫面的檢查。這次附了 9 張實際畫面的截圖（使用者的螢幕大小），放在這一頁的<a href="#shots">第 11 節</a>（附錄一的前面）；每一張也可以單獨打開：<a href="p1.png">畫面1　動詞世界第1站・接上否定</a>、<a href="p2.png">畫面2　第3站・換詞之前先猜</a>、<a href="p3.png">畫面3　第3站・小考・答錯會講原因</a>、<a href="p4.png">畫面4　第3站・小考・自己把字排出來</a>、<a href="p5.png">畫面5　第7站・怎麼看出是哪一型</a>、<a href="p6.png">畫面6　詞庫・照意思分</a>、<a href="p7.png">畫面7　連接世界第3站・按鈕寫用法・上面是完整說明</a>、<a href="p8.png">畫面8　句子世界第7站・骨架・小字・跟誰</a>、<a href="p9.png">畫面9　學習紀錄</a>。如果你的工具看不到圖片，第 3～8 節的文字已經把每一站的實際內容列出來了。</p>
+</div>
+
+<h2>1. 你對 v2 的回饋，v3 怎麼處理（逐條）</h2>
+<table><tr><th>你提的</th><th>內容</th><th>v3 實際的做法</th><th>我自評</th></tr><tr><td>問題 1</td><td>動詞世界有教變化，卻沒有教學生如何辨認變化規則（看到読む、帰る怎麼知道是哪一型）。</td><td>動詞世界加兩站（J1-7「怎麼看出是哪一型」、J1-8「最後是る，卻會換字」），形容詞世界加一站（J2-7）。三站一共 26 題。做法：先給幾個學過的詞，請他自己說出共同點（觀察題），規則才顯示在畫面上；再拿沒看過的詞來分，答完說明「怎麼看出來的」，可以把那個詞接上去驗證。帰る、入る、走る、切る、知る、要る 列為要個別記的。</td><td class="ok">做到。限制：「る 前面是 i、e 的音」要看念法，零基礎的人還不會念假名；說明裡附了羅馬拼音（be、mi、ki）。</td></tr><tr><td>問題 2</td><td>句子世界的詞是固定小清單、助詞系統自動貼上，學生沒有真正操作助詞，連接世界和句子世界沒有連起來。</td><td>句子上面多一行「排成一句」：詞照日文順序排好，詞後面的小字用連接世界的顏色和用法名字。前五站系統貼好（看得到、不能換）；J5-6「小字自己選」起可以換：誰後面 は／も／が、東西後面 を／も、去的地方 に／へ，換了日文和中文一起變。J5-6、J5-7 有「這裡貼哪一個」的題（有一定錯的選項），J5-5、J5-7 有「看整句選中文」。每一格可以從詞庫拿詞：動作 27 個、形容的詞 30 個，每個標好能配什麼。多了「跟誰」（と）。</td><td class="half">部分。學的人是在「都對的幾個小字」裡選、比較意思；で（在哪裡做）、に（在哪裡）是跟著格子固定的，還不能自己選錯再看結果。動詞只放了一部分。</td></tr><tr><td>問題 3</td><td>32 種意思很多只在資料庫，沒有學習定位（必學、選學、進階、暫不納入）。</td><td>32 種都標了一級：必學 4、選學 10、進階擴充 15、暫不納入 3，每一級寫了取捨的標準（第 6 節）。必學、選學一定排進站；進階、暫不納入不排進站（測試會擋）。學習紀錄裡有一張地圖：每一種在哪一站、學的人接出來過沒有。</td><td class="ok">做到（定位）。進階擴充那 15 種目前完全沒有教。</td></tr><tr><td>問題 4</td><td>詞彙分類只照變化類型分，沒有照學習者認識詞彙的方式（語意）分；兩套要並存。</td><td>256 個詞全部標了語意分類（第 5 節）：人物、事物、地點、時間、食物、動作、性質、狀態 8 大類，底下 36 個小類；一個詞可以在不只一類（5 個詞在兩類以上，例如本＝學習用品也是資訊）。詞庫可以切「照變法分｜照意思分」；照意思分的時候，每個詞左邊的顏色還是標它是哪一型。句子世界每一格的詞，也照意思分好給他挑。</td><td class="ok">做到。分類是 AI 分的，沒有人審過。</td></tr><tr><td>問題 5</td><td>沒有證據證明學生學會了：只記操作進度，沒記哪種常錯、換新詞會不會套、過幾天記不記得、看日文懂不懂、能不能說寫。</td><td>一站要「句子全部接出來」加上「小考全部答對」才算做完。小考用同一型、沒看過的詞，不給提示：選對的樣子、看日文選中文、自己把字排出來、這裡貼哪一個（全部 76 題）。每一題記對錯，算在一條規則上（24 條，第 7 節）；同一條連續答對三題才算「穩了」。答錯的同一輪會再問，之後要再答對兩次才從錯題拿掉。隔天以後打開，先複習（先出錯過的，再從做完的站挑沒看過的詞）。學習紀錄可以匯出。</td><td class="half">部分。複習只有「隔天」一種間隔，沒有照記憶曲線排；「說」沒做，「寫」只做到排字塊；紀錄只存在這台電腦；還沒有真人的資料。</td></tr><tr><td>優先 1</td><td>審查 34 站的日文、中文、接續和猜題（ある、いい 這種特殊詞不能只靠程式分型）。</td><td>寫了一支獨立的檢查：不用 B1 的規則，自己從原形和型算出每一種樣子，跟 J 用得到的每一句比寫法和念法。結果：查了 21933 句（寫法＋念法）；對不上 0 句；型有疑問 0 個；這一支沒有算的組合 0 句（0 種）。中文、A3 的句子、猜題、句子世界的拼法也逐項看過（第 4 節）。猜題遇到「ある→ない」這種整個換掉的、或沒有尾巴說明的講法，不出題。</td><td class="half">機器審查做到；日文老師沒有看過。</td></tr><tr><td>優先 2</td><td>補上動詞、形容詞的類型辨認。</td><td>同問題 1。</td><td class="ok">做到。</td></tr><tr><td>優先 3</td><td>改善句子世界與連接世界的連動。</td><td>同問題 2。連接世界的按鈕改寫「這個詞貼上它是哪一種用法」（に＝幾點／人在哪／到哪裡／給誰…），接上去時畫面上方顯示 A3 那一句完整的說明；每站都有「這裡貼哪一個」。</td><td class="half">部分（同問題 2）。</td></tr><tr><td>優先 4</td><td>建立詞彙語意分類。</td><td>同問題 4。</td><td class="ok">做到。</td></tr><tr><td>優先 5</td><td>加入錯題紀錄與複習。</td><td>同問題 5。</td><td class="half">部分。</td></tr><tr><td>優先 6</td><td>找真正零基礎的人測試。</td><td>觀察單寫好了（看什麼、記什麼、結束後問三題、怎麼把紀錄匯出交回來）。要使用者找人。</td><td class="no">還沒做。</td></tr><tr><td>你也說</td><td>「不建議現在繼續增加詞彙或增加站數」。</td><td>詞沒有加（還是 256 個），意思沒有加。站從 34 加到 38：加的 4 站都是為了你指出的問題（看出是哪一型 3 站、小字自己選 1 站）。</td><td class="">請判斷這樣算不算違背。</td></tr></table>
+
+<h2>2. 沒有變的部分</h2>
+<ul>
+<li>玩法還是 App 原本的「B1 組句子」那一頁，一個字都沒改：滑鼠停在意思按鈕上就接上去、念出來；上面長出還能再接的；舊句子往上疊著比；尾巴要變的地方是綠色，下面寫怎麼變；最上面「換個字比比看」。</li>
+<li>J 是外殼：左邊一欄是進度（五個世界、一長條的站、這一站要做的事），右邊放玩法頁。外殼決定「裝哪個詞、開哪幾個意思」，並看著學的人接出了什麼。</li>
+<li>站不上鎖；進度記在這台電腦，下次接著上次那一站。自由實驗室＝原本的 B1（全部的詞、全部的意思）。</li>
+<li>這一版新加：一站裡句子接完會跳「再答對 N 題小考才算做完」；左邊站底下多一行小考的格子（答對打勾、答錯標紅）；玩法頁上面多一行「這一句怎麼念」（有漢字才寫）。</li>
+</ul>
+
+<h2>3. 五個世界 38 站：每一站的實際內容（小考 76 題）</h2>
+<table><tr><th>世界</th><th>站（照順序；★＝有小考，◆＝看出是哪一型）</th></tr><tr><td>J1 動詞世界（12）</td><td>1. 接上一個意思　2. 意思可以疊起來　3. ★換同一型的詞　4. 另一型：尾巴會換字　5. ★尾巴是哪個字，就怎麼換　6. ★例外：來、做　7. ◆怎麼看出是哪一型　8. ◆最後是「る」，卻會換字　9. 問一句　10. 更多時間　11. 更多說話方式　12. ★進階表達</td></tr><tr><td>J2 形容詞世界（8）</td><td>1. 接上一個意思　2. 意思可以疊起來　3. ★換同一型的詞　4. 另一型：詞本身不動　5. ★不動的那一型，換詞　6. 特別的詞：好　7. ◆怎麼看出是哪一型　8. 問、看起來、因為</td></tr><tr><td>J3 名詞世界（4）</td><td>1. 是、不是　2. 意思可以疊起來　3. ★換一個名字　4. 問、猜、因為</td></tr><tr><td>J4 連接世界（7）</td><td>1. ★講誰、也、的　2. ★被做的東西、和、等等　3. ★在哪裡、在哪裡做、去哪裡　4. ★從、到　5. ★容易搞混的　6. ★跟中文想的不一樣　7. ★問、或</td></tr><tr><td>J5 句子世界（7）</td><td>1. 誰做什麼　2. 誰是什麼　3. 誰怎麼樣　4. 誰在哪裡、誰有什麼　5. ★問、否定　6. ★小字自己選　7. ★加上時間、地方、跟誰、想法</td></tr></table>
+<h3 id="J1">J1 動詞世界（12 站）　<span class="mute">表示動作、行為、發生的事情</span></h3><h4 id="v1">J1-1　接上一個意思</h4><table><tr><th>裝進去的材料</th><td>動作的詞</td></tr><tr><th>這一站的詞</th><td><span lang="ja">食べる</span>（吃，尾巴拿掉型）</td></tr><tr><th>這一站開的意思（第 4 層）</th><td>否定、過去、禮貌　→ 排成一排</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">食べない</span>　不吃　<span class="mute">（要接：否定）</span></li><li><span lang="ja">食べた</span>　吃了　<span class="mute">（要接：過去）</span></li><li><span lang="ja">食べます</span>　吃（禮貌）　<span class="mute">（要接：禮貌）</span></li></ol></td></tr></table><h4 id="v2">J1-2　意思可以疊起來</h4><table><tr><th>裝進去的材料</th><td>動作的詞</td></tr><tr><th>這一站的詞</th><td><span lang="ja">食べる</span>（吃，尾巴拿掉型）</td></tr><tr><th>這一站開的意思（第 4 層）</th><td>否定、過去、禮貌　→ 排成一排</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">食べなかった</span>　沒吃　<span class="mute">（要接：否定＋過去）</span></li><li><span lang="ja">食べません</span>　不吃（禮貌）　<span class="mute">（要接：禮貌＋否定）</span></li><li><span lang="ja">食べました</span>　吃了（禮貌）　<span class="mute">（要接：禮貌＋過去）</span></li><li><span lang="ja">食べませんでした</span>　沒吃（禮貌）　<span class="mute">（要接：禮貌＋否定＋過去）</span></li></ol></td></tr></table><h4 id="v3">J1-3　★換同一型的詞</h4><table><tr><th>裝進去的材料</th><td>動作的詞</td></tr><tr><th>這一站的詞</th><td><span lang="ja">見る</span>（看，尾巴拿掉型）、<span lang="ja">起きる</span>（起床，尾巴拿掉型）、<span lang="ja">寝る</span>（睡覺，尾巴拿掉型）</td></tr><tr><th>拿來對照的詞（之前學過）</th><td><span lang="ja">食べる</span>（吃，尾巴拿掉型）</td></tr><tr><th>這一站開的意思（第 4 層）</th><td>否定、過去、禮貌　→ 排成一排</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">見ない</span>　不看　<span class="mute">（要接：否定）</span></li><li><span lang="ja">見た</span>　看了　<span class="mute">（要接：過去）</span></li><li><span lang="ja">起きます</span>　起床（禮貌）　<span class="mute">（要接：禮貌）</span></li><li><span lang="ja">寝なかった</span>　沒睡覺　<span class="mute">（要接：否定＋過去）</span></li></ol></td></tr><tr><th>換到這個詞之前先猜（猜完才接上去看答案）</th><td><ol><li>「見る」（看）接上「否定」，尾巴「る」會怎麼樣？<br>選項：<b>拿掉（對）</b>　／　換成別的字　／　不動<br><span class="mute">答完顯示：尾巴「る」拿掉。</span></li><li>「起きる」（起床）接上「禮貌」，尾巴「る」會怎麼樣？<br>選項：<b>拿掉（對）</b>　／　換成別的字　／　不動<br><span class="mute">答完顯示：尾巴「る」拿掉。</span></li><li>「寝る」（睡覺）接上「否定＋過去」，尾巴「る」會怎麼樣？<br>選項：<b>拿掉（對）</b>　／　換成別的字　／　不動<br><span class="mute">答完顯示：尾巴「る」拿掉。</span></li></ol></td></tr><tr><th>小考（沒看過的詞、不給提示；全部答對才算做完）</th><td><ol><li><b>〔選對的樣子〕</b>「教える」（教）的「否定」是哪一個？<br><b><span lang="ja">教えない</span>（對）</b>　／　<span lang="ja">教えらない</span>　／　<span lang="ja">教えるない</span><br><span class="mute">答完顯示：尾巴「る」拿掉：教えない（不教）。　｜記在規則：動作的詞：尾巴拿掉型怎麼接</span></li><li><b>〔選對的樣子〕</b>「借りる」（借）的「過去」是哪一個？<br><b><span lang="ja">借りた</span>（對）</b>　／　<span lang="ja">借りった</span>　／　<span lang="ja">借りるた</span><br><span class="mute">答完顯示：尾巴「る」拿掉：借りた（借了）。　｜記在規則：動作的詞：尾巴拿掉型怎麼接</span></li><li><b>〔看日文選中文〕</b>「開けなかった」是什麼意思？　<span lang="ja">念法：あけなかった</span><br>不打開　／　打開了　／　<b>沒打開（對）</b>　／　沒打開嗎？<br><span class="mute">答完顯示：開けなかった＝沒打開。　｜記在規則：看日文懂意思</span></li><li><b>〔自己把字排出來〕</b>「答える」（回答）接上「禮貌」怎麼說？把字照順序排出來。<br>字塊：<span lang="ja">ます</span>、<span lang="ja">ら</span>、<span lang="ja">り</span>、<span lang="ja">る</span>、<span lang="ja">答え</span>　→ 答案 <b><span lang="ja">答えます</span></b><br><span class="mute">答完顯示：答えます（回答（禮貌））。尾巴「る」拿掉。　｜記在規則：自己把字排出來</span></li></ol></td></tr></table><h4 id="v4">J1-4　另一型：尾巴會換字</h4><table><tr><th>裝進去的材料</th><td>動作的詞</td></tr><tr><th>這一站的詞</th><td><span lang="ja">書く</span>（寫，尾巴換字型）</td></tr><tr><th>拿來對照的詞（之前學過）</th><td><span lang="ja">食べる</span>（吃，尾巴拿掉型）</td></tr><tr><th>這一站開的意思（第 4 層）</th><td>否定、過去、禮貌　→ 排成一排</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">書かない</span>　不寫　<span class="mute">（要接：否定）</span></li><li><span lang="ja">書いた</span>　寫了　<span class="mute">（要接：過去）</span></li><li><span lang="ja">書きます</span>　寫（禮貌）　<span class="mute">（要接：禮貌）</span></li></ol></td></tr><tr><th>換到這個詞之前先猜（猜完才接上去看答案）</th><td><ol><li>「書く」（寫）接上「否定」，尾巴「く」會怎麼樣？<br>選項：拿掉　／　<b>換成別的字（對）</b>　／　不動<br><span class="mute">答完顯示：尾巴「く」→「か」。</span></li></ol></td></tr></table><h4 id="v5">J1-5　★尾巴是哪個字，就怎麼換</h4><table><tr><th>裝進去的材料</th><td>動作的詞</td></tr><tr><th>這一站的詞</th><td><span lang="ja">飲む</span>（喝，尾巴換字型）、<span lang="ja">買う</span>（買，尾巴換字型）、<span lang="ja">話す</span>（說話，尾巴換字型）、<span lang="ja">行く</span>（去，尾巴換字型）</td></tr><tr><th>拿來對照的詞（之前學過）</th><td><span lang="ja">書く</span>（寫，尾巴換字型）</td></tr><tr><th>這一站開的意思（第 4 層）</th><td>否定、過去、禮貌　→ 排成一排</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">飲まない</span>　不喝　<span class="mute">（要接：否定）</span></li><li><span lang="ja">買った</span>　買了　<span class="mute">（要接：過去）</span></li><li><span lang="ja">話します</span>　說話（禮貌）　<span class="mute">（要接：禮貌）</span></li><li><span lang="ja">行った</span>　去了　<span class="mute">（要接：過去）</span></li></ol></td></tr><tr><th>換到這個詞之前先猜（猜完才接上去看答案）</th><td><ol><li>「飲む」（喝）接上「否定」，尾巴「む」會換成哪一個？<br>選項：<b><span lang="ja">ま</span>（對）</b>　／　<span lang="ja">み</span>　／　<span lang="ja">ん</span><br><span class="mute">答完顯示：換成「ま」。</span></li><li>「買う」（買）接上「過去」，尾巴「う」會換成哪一個？<br>選項：<span lang="ja">い</span>　／　<b><span lang="ja">っ</span>（對）</b>　／　<span lang="ja">わ</span><br><span class="mute">答完顯示：換成「っ」。</span></li><li>「話す」（說話）接上「禮貌」，尾巴「す」會換成哪一個？<br>選項：<span lang="ja">さ</span>　／　<b><span lang="ja">し</span>（對）</b><br><span class="mute">答完顯示：換成「し」。</span></li><li>「行く」（去）接上「過去」，尾巴「く」會換成哪一個？<br>選項：<span lang="ja">か</span>　／　<span lang="ja">き</span>　／　<b><span lang="ja">っ</span>（對）</b><br><span class="mute">答完顯示：換成「っ」。</span></li></ol></td></tr><tr><th>小考（沒看過的詞、不給提示；全部答對才算做完）</th><td><ol><li><b>〔選對的樣子〕</b>「読む」（讀）的「否定」是哪一個？<br><span lang="ja">読ない</span>　／　<b><span lang="ja">読まない</span>（對）</b>　／　<span lang="ja">読むない</span><br><span class="mute">答完顯示：尾巴「む」→「ま」：読まない（不讀）。　｜記在規則：動作的詞：尾巴換字型怎麼接</span></li><li><b>〔選對的樣子〕</b>「待つ」（等）的「過去」是哪一個？<br><span lang="ja">待た</span>　／　<b><span lang="ja">待った</span>（對）</b>　／　<span lang="ja">待つた</span><br><span class="mute">答完顯示：尾巴「つ」→「っ」：待った（等了）。　｜記在規則：動作的詞：尾巴換字型怎麼接</span></li><li><b>〔選對的樣子〕</b>「遊ぶ」（玩）的「禮貌」是哪一個？<br><b><span lang="ja">遊びます</span>（對）</b>　／　<span lang="ja">遊ぶます</span>　／　<span lang="ja">遊ます</span><br><span class="mute">答完顯示：尾巴「ぶ」→「び」：遊びます（玩（禮貌））。　｜記在規則：動作的詞：尾巴換字型怎麼接</span></li><li><b>〔看日文選中文〕</b>「泳いだ」是什麼意思？　<span lang="ja">念法：およいだ</span><br>沒游泳　／　<b>游泳了（對）</b>　／　游泳了嗎？　／　游泳了（禮貌）<br><span class="mute">答完顯示：泳いだ＝游泳了。　｜記在規則：看日文懂意思</span></li><li><b>〔自己把字排出來〕</b>「押す」（按）接上「否定」怎麼說？把字照順序排出來。<br>字塊：<span lang="ja">さ</span>、<span lang="ja">し</span>、<span lang="ja">す</span>、<span lang="ja">た</span>、<span lang="ja">ない</span>、<span lang="ja">押</span>　→ 答案 <b><span lang="ja">押さない</span></b><br><span class="mute">答完顯示：押さない（不按）。尾巴「す」→「さ」。　｜記在規則：自己把字排出來</span></li></ol></td></tr></table><h4 id="v6">J1-6　★例外：來、做</h4><table><tr><th>裝進去的材料</th><td>動作的詞</td></tr><tr><th>這一站的詞</th><td><span lang="ja">来る</span>（來，例外）、<span lang="ja">する</span>（做，例外）</td></tr><tr><th>拿來對照的詞（之前學過）</th><td><span lang="ja">食べる</span>（吃，尾巴拿掉型）、<span lang="ja">書く</span>（寫，尾巴換字型）</td></tr><tr><th>這一站開的意思（第 4 層）</th><td>否定、過去、禮貌　→ 排成一排</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">来ない</span>　不來　<span class="mute">（要接：否定）</span></li><li><span lang="ja">来た</span>　來了　<span class="mute">（要接：過去）</span></li><li><span lang="ja">しない</span>　不做　<span class="mute">（要接：否定）</span></li><li><span lang="ja">します</span>　做（禮貌）　<span class="mute">（要接：禮貌）</span></li></ol></td></tr><tr><th>小考（沒看過的詞、不給提示；全部答對才算做完）</th><td><ol><li><b>〔選對的樣子〕</b>「勉強する」（讀書）的「否定」是哪一個？<br><b><span lang="ja">勉強しない</span>（對）</b>　／　<span lang="ja">勉強するない</span>　／　<span lang="ja">勉強ない</span><br><span class="mute">答完顯示：尾巴「する」→「し」：勉強しない（不讀書）。　｜記在規則：動作的詞：例外（來、做）</span></li><li><b>〔看日文選中文〕</b>「散歩した」是什麼意思？　<span lang="ja">念法：さんぽした</span><br><b>散步了（對）</b>　／　散步了嗎？　／　散步了（禮貌）　／　沒散步<br><span class="mute">答完顯示：散歩した＝散步了。　｜記在規則：看日文懂意思</span></li></ol></td></tr></table><h4 id="vt1">J1-7　◆怎麼看出是哪一型</h4><table><tr><th>裝進去的材料</th><td>題目（看出是哪一型）</td></tr><tr><th>觀察題答完以後，玩法頁上面顯示的規則</th><td>最後不是「る」→ 尾巴換字型。最後是「る」→ 多半是尾巴拿掉型。「する」「来る」→ 例外。</td></tr><tr><th>題目（全部答對才算做完）</th><td><ol><li><b>〔先觀察，自己說出規則〕</b>這四個詞都是「尾巴拿掉型」：食べる、見る、起きる、寝る。它們最後一個字都是哪一個？<br><b><span lang="ja">る</span>（對）</b>　／　<span lang="ja">く</span>　／　<span lang="ja">む</span><br><span class="mute">答完顯示：都是「る」。尾巴拿掉型的詞，最後一定是「る」。　｜記在規則：看出動作的詞是哪一型</span></li><li><b>〔先觀察，自己說出規則〕</b>這五個詞都是「尾巴換字型」：書く、飲む、買う、話す、行く。它們最後一個字是「る」嗎？<br><b>都不是（對）</b>　／　都是　／　有的是<br><span class="mute">答完顯示：都不是。最後不是「る」的詞，一定是尾巴換字型。　｜記在規則：看出動作的詞是哪一型</span></li><li><b>〔是哪一型〕</b>「読む」（讀）是哪一型？　<span lang="ja">念法：よむ</span><br>尾巴拿掉型　／　<b>尾巴換字型（對）</b>　／　例外<br><span class="mute">答完顯示：最後是「む」，不是「る」→ 尾巴換字型。　｜記在規則：看出動作的詞是哪一型</span></li><li><b>〔是哪一型〕</b>「教える」（教）是哪一型？　<span lang="ja">念法：おしえる</span><br><b>尾巴拿掉型（對）</b>　／　尾巴換字型　／　例外<br><span class="mute">答完顯示：最後是「る」→ 尾巴拿掉型。　｜記在規則：看出動作的詞是哪一型</span></li><li><b>〔是哪一型〕</b>「待つ」（等）是哪一型？　<span lang="ja">念法：まつ</span><br>尾巴拿掉型　／　<b>尾巴換字型（對）</b>　／　例外<br><span class="mute">答完顯示：最後是「つ」，不是「る」→ 尾巴換字型。　｜記在規則：看出動作的詞是哪一型</span></li><li><b>〔是哪一型〕</b>「借りる」（借）是哪一型？　<span lang="ja">念法：かりる</span><br><b>尾巴拿掉型（對）</b>　／　尾巴換字型　／　例外<br><span class="mute">答完顯示：最後是「る」→ 尾巴拿掉型。　｜記在規則：看出動作的詞是哪一型</span></li><li><b>〔是哪一型〕</b>「勉強する」（讀書）是哪一型？　<span lang="ja">念法：べんきょうする</span><br>尾巴拿掉型　／　尾巴換字型　／　<b>例外（對）</b><br><span class="mute">答完顯示：最後是「する」→ 例外，跟「する」（做）一樣變。　｜記在規則：看出動作的詞是哪一型</span></li><li><b>〔是哪一型〕</b>「泳ぐ」（游泳）是哪一型？　<span lang="ja">念法：およぐ</span><br>尾巴拿掉型　／　<b>尾巴換字型（對）</b>　／　例外<br><span class="mute">答完顯示：最後是「ぐ」，不是「る」→ 尾巴換字型。　｜記在規則：看出動作的詞是哪一型</span></li></ol></td></tr></table><h4 id="vt2">J1-8　◆最後是「る」，卻會換字</h4><table><tr><th>裝進去的材料</th><td>題目（看出是哪一型）</td></tr><tr><th>觀察題答完以後，玩法頁上面顯示的規則</th><td>「る」前面是 a、u、o 的音 → 一定是尾巴換字型。前面是 i、e 的音 → 多半是拿掉型；少數要個別記：帰る、入る、走る、切る、知る、要る。</td></tr><tr><th>題目（全部答對才算做完）</th><td><ol><li><b>〔先觀察，自己說出規則〕</b>作る（つくる）、乗る（のる）、取る（とる）最後都是「る」，卻是尾巴換字型。跟食べる（たべる）、見る（みる）、起きる（おきる）比，「る」前面那個字的音哪裡不一樣？<br><b>是 a、u、o 的音（對）</b>　／　是 i、e 的音　／　沒有不一樣<br><span class="mute">答完顯示：食べる、見る、起きる：「る」前面是 be、mi、ki，都是 i 或 e 的音。作る、乗る、取る：前面是 ku、no、to。「る」前面不是 i、e 的音，就一定是尾巴換字型。　｜記在規則：看出動作的詞是哪一型</span></li><li><b>〔是哪一型〕</b>「終わる」（結束）是哪一型？　<span lang="ja">念法：おわる</span><br>尾巴拿掉型　／　<b>尾巴換字型（對）</b>　／　例外<br><span class="mute">答完顯示：「る」前面是「わ」（wa），不是 i、e 的音 → 尾巴換字型。　｜記在規則：看出動作的詞是哪一型</span></li><li><b>〔是哪一型〕</b>「登る」（爬）是哪一型？　<span lang="ja">念法：のぼる</span><br>尾巴拿掉型　／　<b>尾巴換字型（對）</b>　／　例外<br><span class="mute">答完顯示：「る」前面是「ぼ」（bo），不是 i、e 的音 → 尾巴換字型。　｜記在規則：看出動作的詞是哪一型</span></li><li><b>〔先觀察，自己說出規則〕</b>帰る（かえる，回去）：「る」前面是 e 的音，照剛才看到的像是尾巴拿掉型。接上否定，哪一個才對？<br><b><span lang="ja">帰らない</span>（對）</b>　／　<span lang="ja">帰ない</span><br><span class="mute">答完顯示：是「帰らない」。它長得像拿掉型，其實是尾巴換字型。這種詞不多，要一個一個記：帰る、入る、走る、切る、知る、要る。　｜記在規則：看出動作的詞是哪一型</span></li><li><b>〔是哪一型〕</b>「入る」（進去）是哪一型？　<span lang="ja">念法：はいる</span><br>尾巴拿掉型　／　<b>尾巴換字型（對）</b>　／　例外<br><span class="mute">答完顯示：「る」前面是「い」（i），看起來像拿掉型，但它是尾巴換字型。這種詞不多，要個別記。　｜記在規則：看出動作的詞是哪一型</span></li><li><b>〔是哪一型〕</b>「走る」（跑）是哪一型？　<span lang="ja">念法：はしる</span><br>尾巴拿掉型　／　<b>尾巴換字型（對）</b>　／　例外<br><span class="mute">答完顯示：「る」前面是「し」（shi），看起來像拿掉型，但它是尾巴換字型。這種詞不多，要個別記。　｜記在規則：看出動作的詞是哪一型</span></li><li><b>〔是哪一型〕</b>「切る」（切）是哪一型？　<span lang="ja">念法：きる</span><br>尾巴拿掉型　／　<b>尾巴換字型（對）</b>　／　例外<br><span class="mute">答完顯示：「る」前面是「き」（ki），看起來像拿掉型，但它是尾巴換字型。這種詞不多，要個別記。　｜記在規則：看出動作的詞是哪一型</span></li><li><b>〔是哪一型〕</b>「着る」（穿）是哪一型？　<span lang="ja">念法：きる</span><br><b>尾巴拿掉型（對）</b>　／　尾巴換字型　／　例外<br><span class="mute">答完顯示：「る」前面是「き」（ki），是 i、e 的音 → 尾巴拿掉型。　｜記在規則：看出動作的詞是哪一型</span></li><li><b>〔是哪一型〕</b>「要る」（需要）是哪一型？　<span lang="ja">念法：いる</span><br>尾巴拿掉型　／　<b>尾巴換字型（對）</b>　／　例外<br><span class="mute">答完顯示：「る」前面是「い」（i），看起來像拿掉型，但它是尾巴換字型。這種詞不多，要個別記。　｜記在規則：看出動作的詞是哪一型</span></li></ol></td></tr></table><h4 id="v7">J1-9　問一句</h4><table><tr><th>裝進去的材料</th><td>動作的詞</td></tr><tr><th>這一站的詞</th><td><span lang="ja">食べる</span>（吃，尾巴拿掉型）、<span lang="ja">書く</span>（寫，尾巴換字型）、<span lang="ja">来る</span>（來，例外）</td></tr><tr><th>這一站開的意思（第 4 層）</th><td>否定、過去、禮貌、疑問　→ 排成一排</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">食べる？</span>　吃嗎？　<span class="mute">（要接：疑問）</span></li><li><span lang="ja">食べますか</span>　吃嗎？（禮貌）　<span class="mute">（要接：禮貌＋疑問）</span></li><li><span lang="ja">書いた？</span>　寫了嗎？　<span class="mute">（要接：過去＋疑問）</span></li><li><span lang="ja">来ない？</span>　不來嗎？　<span class="mute">（要接：否定＋疑問）</span></li></ol></td></tr></table><h4 id="v8">J1-10　更多時間</h4><table><tr><th>裝進去的材料</th><td>動作的詞</td></tr><tr><th>這一站的詞</th><td><span lang="ja">食べる</span>（吃，尾巴拿掉型）、<span lang="ja">書く</span>（寫，尾巴換字型）</td></tr><tr><th>這一站開的意思（第 4 層）</th><td>否定、過去、禮貌、疑問、正在…、…過　→ 排成一排</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">食べている</span>　正在吃　<span class="mute">（要接：正在…）</span></li><li><span lang="ja">食べたことがある</span>　吃過　<span class="mute">（要接：…過）</span></li><li><span lang="ja">書いている</span>　正在寫　<span class="mute">（要接：正在…）</span></li><li><span lang="ja">書いていない</span>　沒在寫　<span class="mute">（要接：正在…＋否定）</span></li></ol></td></tr></table><h4 id="v9">J1-11　更多說話方式</h4><table><tr><th>裝進去的材料</th><td>動作的詞</td></tr><tr><th>這一站的詞</th><td><span lang="ja">食べる</span>（吃，尾巴拿掉型）、<span lang="ja">書く</span>（寫，尾巴換字型）、<span lang="ja">来る</span>（來，例外）</td></tr><tr><th>這一站開的意思（第 4 層）</th><td>否定、過去、禮貌、疑問、正在…、…過、請…、…吧　→ 排成一排</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">食べてください</span>　請吃　<span class="mute">（要接：請…）</span></li><li><span lang="ja">食べよう</span>　吃吧　<span class="mute">（要接：…吧）</span></li><li><span lang="ja">書いてください</span>　請寫　<span class="mute">（要接：請…）</span></li><li><span lang="ja">来よう</span>　來吧　<span class="mute">（要接：…吧）</span></li></ol></td></tr></table><h4 id="v10">J1-12　★進階表達</h4><table><tr><th>裝進去的材料</th><td>動作的詞</td></tr><tr><th>這一站的詞</th><td><span lang="ja">食べる</span>（吃，尾巴拿掉型）、<span lang="ja">書く</span>（寫，尾巴換字型）、<span lang="ja">行く</span>（去，尾巴換字型）</td></tr><tr><th>這一站開的意思（第 4 層）</th><td>否定、過去、禮貌、疑問、正在…、…過、請…、…吧、想…、能…、原因、猜測、…的話　→ 分四區顯示：句子意思／時間／說話方式／進階表達</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">食べたい</span>　想吃　<span class="mute">（要接：想…）</span></li><li><span lang="ja">食べられない</span>　不能吃　<span class="mute">（要接：能…＋否定）</span></li><li><span lang="ja">書くから</span>　因為要寫　<span class="mute">（要接：原因）</span></li><li><span lang="ja">行けば</span>　去的話　<span class="mute">（要接：…的話）</span></li><li><span lang="ja">行きたくない</span>　不想去　<span class="mute">（要接：想…＋否定）</span></li></ol></td></tr><tr><th>小考（沒看過的詞、不給提示；全部答對才算做完）</th><td><ol><li><b>〔看日文選中文〕</b>「飲みたい」是什麼意思？　<span lang="ja">念法：のみたい</span><br><b>想喝（對）</b>　／　想喝嗎？　／　想喝（禮貌）　／　（那時）想喝<br><span class="mute">答完顯示：飲みたい＝想喝。　｜記在規則：看日文懂意思</span></li><li><b>〔看日文選中文〕</b>「見られない」是什麼意思？　<span lang="ja">念法：みられない</span><br>不看　／　<b>不能看（對）</b>　／　不能看嗎？　／　（那時）不能看<br><span class="mute">答完顯示：見られない＝不能看。　｜記在規則：看日文懂意思</span></li><li><b>〔看日文選中文〕</b>「買っている」是什麼意思？　<span lang="ja">念法：かっている</span><br><b>正在買（對）</b>　／　沒在買　／　買　／　（那時）正在買<br><span class="mute">答完顯示：買っている＝正在買。　｜記在規則：看日文懂意思</span></li></ol></td></tr></table><h3 id="J2">J2 形容詞世界（8 站）　<span class="mute">描述事物的性質、狀態</span></h3><h4 id="a1">J2-1　接上一個意思</h4><table><tr><th>裝進去的材料</th><td>形容的詞</td></tr><tr><th>這一站的詞</th><td><span lang="ja">おいしい</span>（好吃，形容換尾型）</td></tr><tr><th>這一站開的意思（第 4 層）</th><td>否定、過去、禮貌　→ 排成一排</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">おいしくない</span>　不好吃　<span class="mute">（要接：否定）</span></li><li><span lang="ja">おいしかった</span>　（那時）很好吃　<span class="mute">（要接：過去）</span></li><li><span lang="ja">おいしいです</span>　好吃（禮貌）　<span class="mute">（要接：禮貌）</span></li></ol></td></tr></table><h4 id="a2">J2-2　意思可以疊起來</h4><table><tr><th>裝進去的材料</th><td>形容的詞</td></tr><tr><th>這一站的詞</th><td><span lang="ja">おいしい</span>（好吃，形容換尾型）</td></tr><tr><th>這一站開的意思（第 4 層）</th><td>否定、過去、禮貌　→ 排成一排</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">おいしくなかった</span>　（那時）不好吃　<span class="mute">（要接：否定＋過去）</span></li><li><span lang="ja">おいしくないです</span>　不好吃（禮貌）　<span class="mute">（要接：禮貌＋否定）</span></li><li><span lang="ja">おいしかったです</span>　（那時）很好吃（禮貌）　<span class="mute">（要接：禮貌＋過去）</span></li></ol></td></tr></table><h4 id="a3">J2-3　★換同一型的詞</h4><table><tr><th>裝進去的材料</th><td>形容的詞</td></tr><tr><th>這一站的詞</th><td><span lang="ja">高い</span>（高，形容換尾型）、<span lang="ja">大きい</span>（大，形容換尾型）、<span lang="ja">新しい</span>（新，形容換尾型）</td></tr><tr><th>拿來對照的詞（之前學過）</th><td><span lang="ja">おいしい</span>（好吃，形容換尾型）</td></tr><tr><th>這一站開的意思（第 4 層）</th><td>否定、過去、禮貌　→ 排成一排</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">高くない</span>　不高　<span class="mute">（要接：否定）</span></li><li><span lang="ja">大きかった</span>　（那時）很大　<span class="mute">（要接：過去）</span></li><li><span lang="ja">新しくなかった</span>　（那時）不新　<span class="mute">（要接：否定＋過去）</span></li></ol></td></tr><tr><th>換到這個詞之前先猜（猜完才接上去看答案）</th><td><ol><li>「高い」（高）接上「否定」，尾巴「い」會怎麼樣？<br>選項：拿掉　／　<b>換成別的字（對）</b>　／　不動<br><span class="mute">答完顯示：尾巴「い」→「く」。</span></li><li>「大きい」（大）接上「過去」，尾巴「い」會怎麼樣？<br>選項：拿掉　／　<b>換成別的字（對）</b>　／　不動<br><span class="mute">答完顯示：尾巴「い」→「かっ」。</span></li><li>「新しい」（新）接上「否定＋過去」，尾巴「い」會怎麼樣？<br>選項：拿掉　／　<b>換成別的字（對）</b>　／　不動<br><span class="mute">答完顯示：尾巴「い」→「く」。</span></li></ol></td></tr><tr><th>小考（沒看過的詞、不給提示；全部答對才算做完）</th><td><ol><li><b>〔選對的樣子〕</b>「寒い」（冷）的「否定」是哪一個？<br><span lang="ja">寒いない</span>　／　<b><span lang="ja">寒くない</span>（對）</b>　／　<span lang="ja">寒ない</span><br><span class="mute">答完顯示：尾巴「い」→「く」：寒くない（不冷）。　｜記在規則：形容的詞：換尾型怎麼接</span></li><li><b>〔選對的樣子〕</b>「安い」（便宜）的「過去」是哪一個？<br><span lang="ja">安いた</span>　／　<b><span lang="ja">安かった</span>（對）</b>　／　<span lang="ja">安た</span><br><span class="mute">答完顯示：尾巴「い」→「かっ」：安かった（（那時）很便宜）。　｜記在規則：形容的詞：換尾型怎麼接</span></li><li><b>〔看日文選中文〕</b>「近くなかった」是什麼意思？　<span lang="ja">念法：ちかくなかった</span><br>不近　／　<b>（那時）不近（對）</b>　／　（那時）不近（禮貌）　／　（那時）很近<br><span class="mute">答完顯示：近くなかった＝（那時）不近。　｜記在規則：看日文懂意思</span></li><li><b>〔自己把字排出來〕</b>「忙しい」（忙）接上「否定」怎麼說？把字照順序排出來。<br>字塊：<span lang="ja">い</span>、<span lang="ja">く</span>、<span lang="ja">じゃ</span>、<span lang="ja">ない</span>、<span lang="ja">忙し</span>　→ 答案 <b><span lang="ja">忙しくない</span></b><br><span class="mute">答完顯示：忙しくない（不忙）。尾巴「い」→「く」。　｜記在規則：自己把字排出來</span></li></ol></td></tr></table><h4 id="a4">J2-4　另一型：詞本身不動</h4><table><tr><th>裝進去的材料</th><td>形容的詞</td></tr><tr><th>這一站的詞</th><td><span lang="ja">静か</span>（安靜，形容不動型）</td></tr><tr><th>拿來對照的詞（之前學過）</th><td><span lang="ja">おいしい</span>（好吃，形容換尾型）</td></tr><tr><th>這一站開的意思（第 4 層）</th><td>否定、過去、禮貌　→ 排成一排</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">静かじゃない</span>　不安靜　<span class="mute">（要接：否定）</span></li><li><span lang="ja">静かだった</span>　（那時）很安靜　<span class="mute">（要接：過去）</span></li><li><span lang="ja">静かです</span>　安靜（禮貌）　<span class="mute">（要接：禮貌）</span></li></ol></td></tr><tr><th>換到這個詞之前先猜（猜完才接上去看答案）</th><td><ol><li>「静か」（安靜）接上「否定」，這個詞自己會不會變？<br>選項：會變　／　<b>不會變（對）</b><br><span class="mute">答完顯示：不會變。這一型的詞不動，只在後面接。</span></li></ol></td></tr></table><h4 id="a5">J2-5　★不動的那一型，換詞</h4><table><tr><th>裝進去的材料</th><td>形容的詞</td></tr><tr><th>這一站的詞</th><td><span lang="ja">元気</span>（有精神，形容不動型）、<span lang="ja">好き</span>（喜歡，形容不動型）、<span lang="ja">きれい</span>（漂亮，形容不動型）</td></tr><tr><th>拿來對照的詞（之前學過）</th><td><span lang="ja">静か</span>（安靜，形容不動型）</td></tr><tr><th>這一站開的意思（第 4 層）</th><td>否定、過去、禮貌　→ 排成一排</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">元気じゃない</span>　沒精神　<span class="mute">（要接：否定）</span></li><li><span lang="ja">好きです</span>　喜歡（禮貌）　<span class="mute">（要接：禮貌）</span></li><li><span lang="ja">きれいだった</span>　（那時）很漂亮　<span class="mute">（要接：過去）</span></li></ol></td></tr><tr><th>換到這個詞之前先猜（猜完才接上去看答案）</th><td><ol><li>「元気」（有精神）接上「否定」，這個詞自己會不會變？<br>選項：會變　／　<b>不會變（對）</b><br><span class="mute">答完顯示：不會變。這一型的詞不動，只在後面接。</span></li><li>「好き」（喜歡）接上「禮貌」，這個詞自己會不會變？<br>選項：會變　／　<b>不會變（對）</b><br><span class="mute">答完顯示：不會變。這一型的詞不動，只在後面接。</span></li><li>「きれい」（漂亮）接上「過去」，這個詞自己會不會變？<br>選項：會變　／　<b>不會變（對）</b><br><span class="mute">答完顯示：不會變。這一型的詞不動，只在後面接。</span></li></ol></td></tr><tr><th>小考（沒看過的詞、不給提示；全部答對才算做完）</th><td><ol><li><b>〔選對的樣子〕</b>「便利」（方便）的「否定」是哪一個？<br><span lang="ja">便利くない</span>　／　<b><span lang="ja">便利じゃない</span>（對）</b>　／　<span lang="ja">便利ない</span><br><span class="mute">答完顯示：這一型的詞不動，只在後面接：便利じゃない（不方便）。　｜記在規則：形容的詞：不動型怎麼接</span></li><li><b>〔選對的樣子〕</b>「有名」（出名）的「過去」是哪一個？<br><span lang="ja">有名かった</span>　／　<span lang="ja">有名た</span>　／　<b><span lang="ja">有名だった</span>（對）</b><br><span class="mute">答完顯示：這一型的詞不動，只在後面接：有名だった（（那時）很出名）。　｜記在規則：形容的詞：不動型怎麼接</span></li><li><b>〔看日文選中文〕</b>「暇じゃない」是什麼意思？　<span lang="ja">念法：ひまじゃない</span><br>有空　／　<b>沒空（對）</b>　／　沒空（禮貌）　／　（那時）沒空<br><span class="mute">答完顯示：暇じゃない＝沒空。　｜記在規則：看日文懂意思</span></li></ol></td></tr></table><h4 id="a6">J2-6　特別的詞：好</h4><table><tr><th>裝進去的材料</th><td>形容的詞</td></tr><tr><th>這一站的詞</th><td><span lang="ja">いい</span>（好，形容換尾型）</td></tr><tr><th>拿來對照的詞（之前學過）</th><td><span lang="ja">おいしい</span>（好吃，形容換尾型）</td></tr><tr><th>這一站開的意思（第 4 層）</th><td>否定、過去、禮貌　→ 排成一排</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">よくない</span>　不好　<span class="mute">（要接：否定）</span></li><li><span lang="ja">よかった</span>　（那時）很好　<span class="mute">（要接：過去）</span></li></ol></td></tr></table><h4 id="at1">J2-7　◆怎麼看出是哪一型</h4><table><tr><th>裝進去的材料</th><td>題目（看出是哪一型）</td></tr><tr><th>觀察題答完以後，玩法頁上面顯示的規則</th><td>最後是「い」→ 形容換尾型。最後不是「い」→ 形容不動型。長得像換尾型、其實不動的，要個別記：きれい、嫌い。</td></tr><tr><th>題目（全部答對才算做完）</th><td><ol><li><b>〔先觀察，自己說出規則〕</b>這四個都是「形容換尾型」：おいしい、高い、大きい、新しい。它們最後一個字都是哪一個？<br><b><span lang="ja">い</span>（對）</b>　／　<span lang="ja">か</span>　／　<span lang="ja">き</span><br><span class="mute">答完顯示：都是「い」。　｜記在規則：看出形容的詞是哪一型</span></li><li><b>〔先觀察，自己說出規則〕</b>這三個都是「形容不動型」：静か、元気、好き。它們最後一個字是「い」嗎？<br><b>都不是（對）</b>　／　都是　／　有的是<br><span class="mute">答完顯示：都不是。最後不是「い」的，是形容不動型。　｜記在規則：看出形容的詞是哪一型</span></li><li><b>〔是哪一型〕</b>「寒い」（冷）是哪一型？　<span lang="ja">念法：さむい</span><br><b>形容換尾型（對）</b>　／　形容不動型<br><span class="mute">答完顯示：最後是「い」→ 形容換尾型。　｜記在規則：看出形容的詞是哪一型</span></li><li><b>〔是哪一型〕</b>「便利」（方便）是哪一型？　<span lang="ja">念法：べんり</span><br>形容換尾型　／　<b>形容不動型（對）</b><br><span class="mute">答完顯示：最後不是「い」→ 形容不動型。　｜記在規則：看出形容的詞是哪一型</span></li><li><b>〔是哪一型〕</b>「忙しい」（忙）是哪一型？　<span lang="ja">念法：いそがしい</span><br><b>形容換尾型（對）</b>　／　形容不動型<br><span class="mute">答完顯示：最後是「い」→ 形容換尾型。　｜記在規則：看出形容的詞是哪一型</span></li><li><b>〔是哪一型〕</b>「暇」（有空）是哪一型？　<span lang="ja">念法：ひま</span><br>形容換尾型　／　<b>形容不動型（對）</b><br><span class="mute">答完顯示：最後不是「い」→ 形容不動型。　｜記在規則：看出形容的詞是哪一型</span></li><li><b>〔先觀察，自己說出規則〕</b>「きれい」（漂亮）最後是「い」，像是形容換尾型。接上否定，哪一個才對？<br><b><span lang="ja">きれいじゃない</span>（對）</b>　／　<span lang="ja">きれくない</span><br><span class="mute">答完顯示：是「きれいじゃない」。它長得像換尾型，其實是形容不動型。要個別記的有：きれい、嫌い。　｜記在規則：看出形容的詞是哪一型</span></li><li><b>〔是哪一型〕</b>「嫌い」（討厭）是哪一型？　<span lang="ja">念法：きらい</span><br>形容換尾型　／　<b>形容不動型（對）</b><br><span class="mute">答完顯示：最後是「い」，看起來像換尾型，但它是形容不動型。這種要個別記：きれい、嫌い。　｜記在規則：看出形容的詞是哪一型</span></li><li><b>〔是哪一型〕</b>「安い」（便宜）是哪一型？　<span lang="ja">念法：やすい</span><br><b>形容換尾型（對）</b>　／　形容不動型<br><span class="mute">答完顯示：最後是「い」→ 形容換尾型。　｜記在規則：看出形容的詞是哪一型</span></li></ol></td></tr></table><h4 id="a7">J2-8　問、看起來、因為</h4><table><tr><th>裝進去的材料</th><td>形容的詞</td></tr><tr><th>這一站的詞</th><td><span lang="ja">おいしい</span>（好吃，形容換尾型）、<span lang="ja">静か</span>（安靜，形容不動型）</td></tr><tr><th>這一站開的意思（第 4 層）</th><td>否定、過去、禮貌、疑問、猜測、原因　→ 排成一排</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">おいしい？</span>　好吃嗎？（句尾語調上揚）　<span class="mute">（要接：疑問）</span></li><li><span lang="ja">おいしそう</span>　看起來很好吃　<span class="mute">（要接：猜測）</span></li><li><span lang="ja">静かだから</span>　因為安靜　<span class="mute">（要接：原因）</span></li><li><span lang="ja">静かそう</span>　看起來很安靜　<span class="mute">（要接：猜測）</span></li></ol></td></tr></table><h3 id="J3">J3 名詞世界（4 站）　<span class="mute">人物、物品、地點、時間等</span></h3><h4 id="n1">J3-1　是、不是</h4><table><tr><th>裝進去的材料</th><td>東西的名字</td></tr><tr><th>這一站的詞</th><td><span lang="ja">学生</span>（學生，人）</td></tr><tr><th>這一站開的意思（第 4 層）</th><td>否定、過去、禮貌　→ 排成一排</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">学生じゃない</span>　不是學生　<span class="mute">（要接：否定）</span></li><li><span lang="ja">学生だった</span>　（那時）是學生　<span class="mute">（要接：過去）</span></li><li><span lang="ja">学生です</span>　是學生（禮貌）　<span class="mute">（要接：禮貌）</span></li></ol></td></tr></table><h4 id="n2">J3-2　意思可以疊起來</h4><table><tr><th>裝進去的材料</th><td>東西的名字</td></tr><tr><th>這一站的詞</th><td><span lang="ja">学生</span>（學生，人）</td></tr><tr><th>這一站開的意思（第 4 層）</th><td>否定、過去、禮貌　→ 排成一排</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">学生じゃなかった</span>　（那時）不是學生　<span class="mute">（要接：否定＋過去）</span></li><li><span lang="ja">学生じゃありません</span>　不是學生（禮貌）　<span class="mute">（要接：禮貌＋否定）</span></li><li><span lang="ja">学生でした</span>　（那時）是學生（禮貌）　<span class="mute">（要接：禮貌＋過去）</span></li></ol></td></tr></table><h4 id="n3">J3-3　★換一個名字</h4><table><tr><th>裝進去的材料</th><td>東西的名字</td></tr><tr><th>這一站的詞</th><td><span lang="ja">先生</span>（老師，人）、<span lang="ja">本</span>（書，東西）、<span lang="ja">学校</span>（學校，地方）</td></tr><tr><th>拿來對照的詞（之前學過）</th><td><span lang="ja">学生</span>（學生，人）</td></tr><tr><th>這一站開的意思（第 4 層）</th><td>否定、過去、禮貌　→ 排成一排</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">先生じゃない</span>　不是老師　<span class="mute">（要接：否定）</span></li><li><span lang="ja">本だった</span>　（那時）是書　<span class="mute">（要接：過去）</span></li><li><span lang="ja">学校じゃありません</span>　不是學校（禮貌）　<span class="mute">（要接：禮貌＋否定）</span></li></ol></td></tr><tr><th>換到這個詞之前先猜（猜完才接上去看答案）</th><td><ol><li>「先生」（老師）接上「否定」，這個詞自己會不會變？<br>選項：會變　／　<b>不會變（對）</b><br><span class="mute">答完顯示：不會變。這一型的詞不動，只在後面接。</span></li><li>「本」（書）接上「過去」，這個詞自己會不會變？<br>選項：會變　／　<b>不會變（對）</b><br><span class="mute">答完顯示：不會變。這一型的詞不動，只在後面接。</span></li><li>「学校」（學校）接上「禮貌＋否定」，這個詞自己會不會變？<br>選項：會變　／　<b>不會變（對）</b><br><span class="mute">答完顯示：不會變。這一型的詞不動，只在後面接。</span></li></ol></td></tr><tr><th>小考（沒看過的詞、不給提示；全部答對才算做完）</th><td><ol><li><b>〔選對的樣子〕</b>「医者」（醫生）的「否定」是哪一個？<br><span lang="ja">医者くない</span>　／　<b><span lang="ja">医者じゃない</span>（對）</b>　／　<span lang="ja">医者ない</span><br><span class="mute">答完顯示：這一型的詞不動，只在後面接：医者じゃない（不是醫生）。　｜記在規則：名字怎麼接</span></li><li><b>〔選對的樣子〕</b>「雨」（雨天）的「過去」是哪一個？<br><span lang="ja">雨かった</span>　／　<span lang="ja">雨た</span>　／　<b><span lang="ja">雨だった</span>（對）</b><br><span class="mute">答完顯示：這一型的詞不動，只在後面接：雨だった（（那時）是雨天）。　｜記在規則：名字怎麼接</span></li><li><b>〔看日文選中文〕</b>「友達じゃありません」是什麼意思？　<span lang="ja">念法：ともだちじゃありません</span><br>不是朋友　／　不是朋友嗎？（禮貌）　／　<b>不是朋友（禮貌）（對）</b>　／　（那時）不是朋友（禮貌）<br><span class="mute">答完顯示：友達じゃありません＝不是朋友（禮貌）。　｜記在規則：看日文懂意思</span></li><li><b>〔自己把字排出來〕</b>「駅」（車站）接上「禮貌」怎麼說？把字照順序排出來。<br>字塊：<span lang="ja">じゃ</span>、<span lang="ja">だ</span>、<span lang="ja">です</span>、<span lang="ja">ます</span>、<span lang="ja">駅</span>　→ 答案 <b><span lang="ja">駅です</span></b><br><span class="mute">答完顯示：駅です（是車站（禮貌））。　｜記在規則：自己把字排出來</span></li></ol></td></tr></table><h4 id="n4">J3-4　問、猜、因為</h4><table><tr><th>裝進去的材料</th><td>東西的名字</td></tr><tr><th>這一站的詞</th><td><span lang="ja">学生</span>（學生，人）、<span lang="ja">先生</span>（老師，人）、<span lang="ja">本</span>（書，東西）</td></tr><tr><th>這一站開的意思（第 4 層）</th><td>否定、過去、禮貌、疑問、猜測、原因、名字前面　→ 排成一排</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">学生？</span>　是學生嗎？　<span class="mute">（要接：疑問）</span></li><li><span lang="ja">学生でしょう</span>　應該是學生吧　<span class="mute">（要接：猜測）</span></li><li><span lang="ja">先生だから</span>　因為是老師　<span class="mute">（要接：原因）</span></li><li><span lang="ja">本の…</span>　書的…　<span class="mute">（要接：名字前面）</span></li></ol></td></tr></table><h3 id="J4">J4 連接世界（7 站）　<span class="mute">讓詞語之間產生關係，組成句子</span></h3><h4 id="l1">J4-1　★講誰、也、的</h4><table><tr><th>裝進去的材料</th><td>詞＋後面貼的小字（A3 貼紙的句子）</td></tr><tr><th>這一站的詞</th><td><span lang="ja">私</span>（我）、<span lang="ja">今日</span>（今天）、<span lang="ja">水</span>（水）、<span lang="ja">日本語</span>（日文）</td></tr><tr><th>這一站開的意思（第 4 層）</th><td><span lang="ja">は</span>（一般講法「講的是」）、<span lang="ja">も</span>（一般講法「也」）、<span lang="ja">の</span>（一般講法「的」）</td></tr><tr><th>按鈕上寫的（這個詞貼上它是哪一種用法）</th><td><span lang="ja">私</span>：<span lang="ja">は</span>＝講誰、<span lang="ja">も</span>＝也是、<span lang="ja">の</span>＝誰的<br><span lang="ja">今日</span>：<span lang="ja">は</span>＝講哪天<br><span lang="ja">水</span>：<span lang="ja">も</span>＝也喝<br><span lang="ja">日本語</span>：<span lang="ja">の</span>＝什麼的</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">私は 学生です。</span>　我是學生。　<span class="mute">（要接：は）</span></li><li><span lang="ja">私も 学生です。</span>　我也是學生。　<span class="mute">（要接：も）</span></li><li><span lang="ja">私の 本です。</span>　是我的書。　<span class="mute">（要接：の）</span></li><li><span lang="ja">今日は 暑いです。</span>　今天很熱。　<span class="mute">（要接：は）</span></li></ol></td></tr><tr><th>小考（沒看過的詞、不給提示；全部答對才算做完）</th><td><ol><li><b>〔這裡貼哪一個〕</b>「是我的書。」這一句，空格要貼哪一個？　<span lang="ja">私＿ 本です。</span><br><span lang="ja">に</span>　／　<b><span lang="ja">の</span>（對）</b>　／　<span lang="ja">を</span><br><span class="mute">答完顯示：貼「の」。の：A 的 B。　｜記在規則：小字「の」貼在哪</span></li><li><b>〔這裡貼哪一個〕</b>「今天很熱。」這一句，空格要貼哪一個？　<span lang="ja">今日＿ 暑いです。</span><br><span lang="ja">の</span>　／　<b><span lang="ja">は</span>（對）</b>　／　<span lang="ja">を</span><br><span class="mute">答完顯示：貼「は」。は：說這句話在講誰、講什麼（主題）。當貼紙的時候念 wa。　｜記在規則：小字「は」貼在哪</span></li></ol></td></tr></table><h4 id="l2">J4-2　★被做的東西、和、等等</h4><table><tr><th>裝進去的材料</th><td>詞＋後面貼的小字（A3 貼紙的句子）</td></tr><tr><th>這一站的詞</th><td><span lang="ja">パン</span>（麵包）、<span lang="ja">音楽</span>（音樂）、<span lang="ja">本</span>（書）</td></tr><tr><th>這一站開的意思（第 4 層）</th><td><span lang="ja">を</span>（一般講法「被做的」）、<span lang="ja">と</span>（一般講法「和、跟」）、<span lang="ja">や</span>（一般講法「等等」）</td></tr><tr><th>按鈕上寫的（這個詞貼上它是哪一種用法）</th><td><span lang="ja">パン</span>：<span lang="ja">を</span>＝吃什麼、<span lang="ja">と</span>＝和、<span lang="ja">や</span>＝還有別的<br><span lang="ja">音楽</span>：<span lang="ja">を</span>＝聽什麼<br><span lang="ja">本</span>：<span lang="ja">や</span>＝還有別的</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">パンを 食べます。</span>　吃麵包。　<span class="mute">（要接：を）</span></li><li><span lang="ja">パンと 牛乳を 買います。</span>　買麵包和牛奶。　<span class="mute">（要接：と）</span></li><li><span lang="ja">パンや 牛乳を 買います。</span>　買麵包、牛奶等等。　<span class="mute">（要接：や）</span></li><li><span lang="ja">音楽を 聞きます。</span>　聽音樂。　<span class="mute">（要接：を）</span></li></ol></td></tr><tr><th>小考（沒看過的詞、不給提示；全部答對才算做完）</th><td><ol><li><b>〔這裡貼哪一個〕</b>「吃麵包。」這一句，空格要貼哪一個？　<span lang="ja">パン＿ 食べます。</span><br><span lang="ja">に</span>　／　<span lang="ja">へ</span>　／　<b><span lang="ja">を</span>（對）</b><br><span class="mute">答完顯示：貼「を」。を：被做的那個東西。念 o。　｜記在規則：小字「を」貼在哪</span></li><li><b>〔這裡貼哪一個〕</b>「買麵包和牛奶。」這一句，空格要貼哪一個？　<span lang="ja">パン＿ 牛乳を 買います。</span><br><b><span lang="ja">と</span>（對）</b>　／　<span lang="ja">に</span>　／　<span lang="ja">を</span><br><span class="mute">答完顯示：貼「と」。と 是全部列出來；や 是只舉幾個，還有別的。　｜記在規則：小字「と」貼在哪</span></li></ol></td></tr></table><h4 id="l3">J4-3　★在哪裡、在哪裡做、去哪裡</h4><table><tr><th>裝進去的材料</th><td>詞＋後面貼的小字（A3 貼紙的句子）</td></tr><tr><th>這一站的詞</th><td><span lang="ja">学校</span>（學校）、<span lang="ja">日本</span>（日本）、<span lang="ja">七時</span>（七點）、<span lang="ja">家</span>（家）</td></tr><tr><th>這一站開的意思（第 4 層）</th><td><span lang="ja">に</span>（一般講法「到、在」）、<span lang="ja">で</span>（一般講法「在哪做」）、<span lang="ja">へ</span>（一般講法「往哪邊」）</td></tr><tr><th>按鈕上寫的（這個詞貼上它是哪一種用法）</th><td><span lang="ja">学校</span>：<span lang="ja">に</span>＝人在哪、<span lang="ja">で</span>＝在哪做<br><span lang="ja">日本</span>：<span lang="ja">に</span>＝到哪裡、<span lang="ja">へ</span>＝往哪邊<br><span lang="ja">七時</span>：<span lang="ja">に</span>＝幾點<br><span lang="ja">家</span>：<span lang="ja">へ</span>＝回哪</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">学校に います。</span>　人在學校。　<span class="mute">（要接：に）</span></li><li><span lang="ja">学校で 勉強します。</span>　在學校念書。　<span class="mute">（要接：で）</span></li><li><span lang="ja">日本に 行きます。</span>　去日本。　<span class="mute">（要接：に）</span></li><li><span lang="ja">日本へ 行きます。</span>　往日本去。　<span class="mute">（要接：へ）</span></li><li><span lang="ja">七時に 起きます。</span>　七點起床。　<span class="mute">（要接：に）</span></li></ol></td></tr><tr><th>小考（沒看過的詞、不給提示；全部答對才算做完）</th><td><ol><li><b>〔這裡貼哪一個〕</b>「人在學校。」這一句，空格要貼哪一個？　<span lang="ja">学校＿ います。</span><br><span lang="ja">で</span><span class="mute">（選了會說：「で」是在那裡做事；人在哪裡要貼「に」。）</span>　／　<b><span lang="ja">に</span>（對）</b>　／　<span lang="ja">を</span><br><span class="mute">答完顯示：貼「に」。人、東西在哪裡，貼 に；在哪裡做事，貼 で。　｜記在規則：小字「に」貼在哪</span></li><li><b>〔這裡貼哪一個〕</b>「在學校念書。」這一句，空格要貼哪一個？　<span lang="ja">学校＿ 勉強します。</span><br><b><span lang="ja">で</span>（對）</b>　／　<span lang="ja">に</span><span class="mute">（選了會說：「に」是人、東西在那裡；在那裡做事要貼「で」。）</span>　／　<span lang="ja">へ</span><br><span class="mute">答完顯示：貼「で」。人、東西在哪裡，貼 に；在哪裡做事，貼 で。　｜記在規則：小字「で」貼在哪</span></li><li><b>〔這裡貼哪一個〕</b>「七點起床。」這一句，空格要貼哪一個？　<span lang="ja">七時＿ 起きます。</span><br><span lang="ja">で</span>　／　<b><span lang="ja">に</span>（對）</b>　／　<span lang="ja">を</span><br><span class="mute">答完顯示：貼「に」。に：時間、要去的地方、人在的地方、給誰。　｜記在規則：小字「に」貼在哪</span></li></ol></td></tr></table><h4 id="l4">J4-4　★從、到</h4><table><tr><th>裝進去的材料</th><td>詞＋後面貼的小字（A3 貼紙的句子）</td></tr><tr><th>這一站的詞</th><td><span lang="ja">駅</span>（車站）、<span lang="ja">五時</span>（五點）</td></tr><tr><th>這一站開的意思（第 4 層）</th><td><span lang="ja">から</span>（一般講法「從」）、<span lang="ja">まで</span>（一般講法「到為止」）、<span lang="ja">までに</span>（一般講法「最晚」）</td></tr><tr><th>按鈕上寫的（這個詞貼上它是哪一種用法）</th><td><span lang="ja">駅</span>：<span lang="ja">から</span>＝從哪裡、<span lang="ja">まで</span>＝到哪裡<br><span lang="ja">五時</span>：<span lang="ja">まで</span>＝到幾點、<span lang="ja">までに</span>＝最晚</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">駅から 歩きます。</span>　從車站走過去。　<span class="mute">（要接：から）</span></li><li><span lang="ja">駅まで 歩きます。</span>　走到車站。　<span class="mute">（要接：まで）</span></li><li><span lang="ja">五時まで 待ちます。</span>　等到五點。　<span class="mute">（要接：まで）</span></li><li><span lang="ja">五時までに 帰ります。</span>　五點以前回來。　<span class="mute">（要接：までに）</span></li></ol></td></tr><tr><th>小考（沒看過的詞、不給提示；全部答對才算做完）</th><td><ol><li><b>〔這裡貼哪一個〕</b>「從車站走過去。」這一句，空格要貼哪一個？　<span lang="ja">駅＿ 歩きます。</span><br><b><span lang="ja">から</span>（對）</b>　／　<span lang="ja">の</span>　／　<span lang="ja">まで</span><span class="mute">（選了會說：貼「まで」意思會變成「走到車站」。）</span><br><span class="mute">答完顯示：貼「から」。から：從（時間、地方開始）。　｜記在規則：小字「から」貼在哪</span></li><li><b>〔這裡貼哪一個〕</b>「五點以前回來。」這一句，空格要貼哪一個？　<span lang="ja">五時＿ 帰ります。</span><br><span lang="ja">から</span>　／　<span lang="ja">まで</span><span class="mute">（選了會說：「まで」是一直做到那時候；「回來」是做一次的事，要用「までに」。）</span>　／　<b><span lang="ja">までに</span>（對）</b><br><span class="mute">答完顯示：貼「までに」。まで 是一直做到那時候；までに 是最晚在那以前做完。　｜記在規則：小字「までに」貼在哪</span></li></ol></td></tr></table><h4 id="l5">J4-5　★容易搞混的</h4><table><tr><th>裝進去的材料</th><td>詞＋後面貼的小字（A3 貼紙的句子）</td></tr><tr><th>這一站的詞</th><td><span lang="ja">私</span>（我）、<span lang="ja">ドア</span>（門）、<span lang="ja">友達</span>（朋友）</td></tr><tr><th>這一站開的意思（第 4 層）</th><td><span lang="ja">は</span>（一般講法「講的是」）、<span lang="ja">が</span>（一般講法「就是它」）、<span lang="ja">を</span>（一般講法「被做的」）、<span lang="ja">に</span>（一般講法「到、在」）、<span lang="ja">と</span>（一般講法「和、跟」）</td></tr><tr><th>按鈕上寫的（這個詞貼上它是哪一種用法）</th><td><span lang="ja">私</span>：<span lang="ja">は</span>＝講誰、<span lang="ja">が</span>＝是誰<br><span lang="ja">ドア</span>：<span lang="ja">が</span>＝自己動、<span lang="ja">を</span>＝人去動<br><span lang="ja">友達</span>：<span lang="ja">に</span>＝給誰、<span lang="ja">と</span>＝跟誰</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">私が 学生です。</span>　學生是我。　<span class="mute">（要接：が）</span></li><li><span lang="ja">ドアが 開きます。</span>　門開了。　<span class="mute">（要接：が）</span></li><li><span lang="ja">ドアを 開けます。</span>　把門打開。　<span class="mute">（要接：を）</span></li><li><span lang="ja">友達に 本を あげます。</span>　把書給朋友。　<span class="mute">（要接：に）</span></li><li><span lang="ja">友達と 行きます。</span>　跟朋友去。　<span class="mute">（要接：と）</span></li></ol></td></tr><tr><th>小考（沒看過的詞、不給提示；全部答對才算做完）</th><td><ol><li><b>〔這裡貼哪一個〕</b>「把門打開。」這一句，空格要貼哪一個？　<span lang="ja">ドア＿ 開けます。</span><br><span lang="ja">が</span><span class="mute">（選了會說：「開けます」是人去開；東西自己動才貼「が」。）</span>　／　<span lang="ja">に</span>　／　<b><span lang="ja">を</span>（對）</b><br><span class="mute">答完顯示：貼「を」。東西自己動，貼 が；人去動它，貼 を。　｜記在規則：小字「を」貼在哪</span></li><li><b>〔這裡貼哪一個〕</b>「門開了。」這一句，空格要貼哪一個？　<span lang="ja">ドア＿ 開きます。</span><br><b><span lang="ja">が</span>（對）</b>　／　<span lang="ja">で</span>　／　<span lang="ja">に</span><br><span class="mute">答完顯示：貼「が」。東西自己動，貼 が；人去動它，貼 を。　｜記在規則：小字「が」貼在哪</span></li><li><b>〔這裡貼哪一個〕</b>「跟朋友去。」這一句，空格要貼哪一個？　<span lang="ja">友達＿ 行きます。</span><br><span lang="ja">で</span>　／　<b><span lang="ja">と</span>（對）</b>　／　<span lang="ja">を</span><br><span class="mute">答完顯示：貼「と」。と：跟誰一起；A 和 B（全部列出來）。　｜記在規則：小字「と」貼在哪</span></li></ol></td></tr></table><h4 id="l6">J4-6　★跟中文想的不一樣</h4><table><tr><th>裝進去的材料</th><td>詞＋後面貼的小字（A3 貼紙的句子）</td></tr><tr><th>這一站的詞</th><td><span lang="ja">バス</span>（公車）、<span lang="ja">家</span>（家）、<span lang="ja">日本語</span>（日文）、<span lang="ja">犬</span>（狗）、<span lang="ja">本</span>（書）</td></tr><tr><th>這一站開的意思（第 4 層）</th><td><span lang="ja">で</span>（一般講法「在哪做」）、<span lang="ja">に</span>（一般講法「到、在」）、<span lang="ja">へ</span>（一般講法「往哪邊」）、<span lang="ja">を</span>（一般講法「被做的」）、<span lang="ja">の</span>（一般講法「的」）、<span lang="ja">が</span>（一般講法「就是它」）、<span lang="ja">や</span>（一般講法「等等」）</td></tr><tr><th>按鈕上寫的（這個詞貼上它是哪一種用法）</th><td><span lang="ja">バス</span>：<span lang="ja">で</span>＝用什麼、<span lang="ja">に</span>＝搭什麼<br><span lang="ja">家</span>：<span lang="ja">へ</span>＝回哪、<span lang="ja">を</span>＝離開<br><span lang="ja">日本語</span>：<span lang="ja">の</span>＝什麼的、<span lang="ja">が</span>＝懂什麼<br><span lang="ja">犬</span>：<span lang="ja">が</span>＝喜歡的、<span lang="ja">や</span>＝還有別的<br><span lang="ja">本</span>：<span lang="ja">が</span>＝有什麼、<span lang="ja">や</span>＝還有別的</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">バスに 乗ります。</span>　搭公車。　<span class="mute">（要接：に）</span></li><li><span lang="ja">家を 出ます。</span>　出門。　<span class="mute">（要接：を）</span></li><li><span lang="ja">日本語が 分かります。</span>　懂日文。　<span class="mute">（要接：が）</span></li><li><span lang="ja">犬が 好きです。</span>　喜歡狗。　<span class="mute">（要接：が）</span></li><li><span lang="ja">本が あります。</span>　有書。　<span class="mute">（要接：が）</span></li></ol></td></tr><tr><th>小考（沒看過的詞、不給提示；全部答對才算做完）</th><td><ol><li><b>〔這裡貼哪一個〕</b>「搭公車。」這一句，空格要貼哪一個？　<span lang="ja">バス＿ 乗ります。</span><br><b><span lang="ja">に</span>（對）</b>　／　<span lang="ja">の</span>　／　<span lang="ja">を</span><span class="mute">（選了會說：中文會想用「を」，但搭車固定貼「に」。）</span><br><span class="mute">答完顯示：貼「に」。搭車、搭船，前面固定貼 に。中文會想用 を。　｜記在規則：小字「に」貼在哪</span></li><li><b>〔這裡貼哪一個〕</b>「喜歡狗。」這一句，空格要貼哪一個？　<span lang="ja">犬＿ 好きです。</span><br><b><span lang="ja">が</span>（對）</b>　／　<span lang="ja">に</span>　／　<span lang="ja">を</span><span class="mute">（選了會說：中文是「喜歡狗」，會想用「を」；日文喜歡什麼，前面貼「が」。）</span><br><span class="mute">答完顯示：貼「が」。喜歡、討厭什麼，前面貼 が。中文是「喜歡狗」，會想用 を。　｜記在規則：小字「が」貼在哪</span></li><li><b>〔這裡貼哪一個〕</b>「懂日文。」這一句，空格要貼哪一個？　<span lang="ja">日本語＿ 分かります。</span><br><b><span lang="ja">が</span>（對）</b>　／　<span lang="ja">に</span>　／　<span lang="ja">を</span><span class="mute">（選了會說：懂什麼，前面貼「が」，不是「を」。）</span><br><span class="mute">答完顯示：貼「が」。懂什麼，前面貼 が，不是 を。　｜記在規則：小字「が」貼在哪</span></li></ol></td></tr></table><h4 id="l7">J4-7　★問、或</h4><table><tr><th>裝進去的材料</th><td>詞＋後面貼的小字（A3 貼紙的句子）</td></tr><tr><th>這一站的詞</th><td><span lang="ja">学生です</span>（是學生）、<span lang="ja">コーヒー</span>（咖啡）</td></tr><tr><th>這一站開的意思（第 4 層）</th><td><span lang="ja">か</span>（一般講法「問、或」）</td></tr><tr><th>按鈕上寫的（這個詞貼上它是哪一種用法）</th><td><span lang="ja">学生です</span>：<span lang="ja">か</span>＝問<br><span lang="ja">コーヒー</span>：<span lang="ja">か</span>＝或</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">学生ですか。</span>　是學生嗎？　<span class="mute">（要接：か）</span></li><li><span lang="ja">コーヒーか 紅茶を 飲みます。</span>　喝咖啡或紅茶。　<span class="mute">（要接：か）</span></li></ol></td></tr><tr><th>小考（沒看過的詞、不給提示；全部答對才算做完）</th><td><ol><li><b>〔這裡貼哪一個〕</b>「喝咖啡或紅茶。」這一句，空格要貼哪一個？　<span lang="ja">コーヒー＿ 紅茶を 飲みます。</span><br><b><span lang="ja">か</span>（對）</b>　／　<span lang="ja">と</span><span class="mute">（選了會說：貼「と」意思會變成「咖啡和紅茶都喝」。）</span>　／　<span lang="ja">を</span><br><span class="mute">答完顯示：貼「か」。か：放在句子最後，變成問句；放在兩個名字中間，是「或」。　｜記在規則：小字「か」貼在哪</span></li></ol></td></tr></table><h3 id="J5">J5 句子世界（7 站）　<span class="mute">把前面四個世界的材料放在一起</span></h3><h4 id="s1">J5-1　誰做什麼</h4><table><tr><th>裝進去的材料</th><td>整句（五層）</td></tr><tr><th>第 1 層開的「我要表達什麼」</th><td>做一件事</td></tr><tr><th>第 2 層開的「哪一種句子」</th><td>誰做什麼</td></tr><tr><th>第 3 層</th><td>誰、做什麼／是什麼／怎麼樣、什麼／哪裡；每一格先排幾個詞，其他的從詞庫拿（只列放得進這一句的）</td></tr><tr><th>詞後面的小字</th><td>系統貼好，看得到是哪一個、什麼用法，不能換</td></tr><tr><th>這一站開的意思（第 4 層）</th><td>否定、過去、禮貌　→ 排成一排</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">私は 御飯を 食べない。</span>　我不吃飯。　<span class="mute">（要接：否定）</span></li><li><span lang="ja">友達は コーヒーを 飲んだ。</span>　朋友喝了咖啡。　<span class="mute">（要接：過去）</span></li><li><span lang="ja">先生は 学校に 行きました。</span>　老師去了學校。（禮貌）　<span class="mute">（要接：禮貌＋過去）</span></li></ol></td></tr></table><h4 id="s2">J5-2　誰是什麼</h4><table><tr><th>裝進去的材料</th><td>整句（五層）</td></tr><tr><th>第 1 層開的「我要表達什麼」</th><td>做一件事、描述狀態</td></tr><tr><th>第 2 層開的「哪一種句子」</th><td>誰做什麼、誰是什麼</td></tr><tr><th>第 3 層</th><td>誰、做什麼／是什麼／怎麼樣、什麼／哪裡；每一格先排幾個詞，其他的從詞庫拿（只列放得進這一句的）</td></tr><tr><th>詞後面的小字</th><td>系統貼好，看得到是哪一個、什麼用法，不能換</td></tr><tr><th>這一站開的意思（第 4 層）</th><td>否定、過去、禮貌　→ 排成一排</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">私は 学生です。</span>　我是學生。（禮貌）　<span class="mute">（要接：禮貌）</span></li><li><span lang="ja">友達は 医者じゃない。</span>　朋友不是醫生。　<span class="mute">（要接：否定）</span></li><li><span lang="ja">先生は 留学生だった。</span>　（那時）老師是留學生。　<span class="mute">（要接：過去）</span></li></ol></td></tr></table><h4 id="s3">J5-3　誰怎麼樣</h4><table><tr><th>裝進去的材料</th><td>整句（五層）</td></tr><tr><th>第 1 層開的「我要表達什麼」</th><td>做一件事、描述狀態</td></tr><tr><th>第 2 層開的「哪一種句子」</th><td>誰做什麼、誰是什麼、誰怎麼樣</td></tr><tr><th>第 3 層</th><td>誰、做什麼／是什麼／怎麼樣、什麼／哪裡；每一格先排幾個詞，其他的從詞庫拿（只列放得進這一句的）</td></tr><tr><th>詞後面的小字</th><td>系統貼好，看得到是哪一個、什麼用法，不能換</td></tr><tr><th>這一站開的意思（第 4 層）</th><td>否定、過去、禮貌　→ 排成一排</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">御飯は おいしいです。</span>　飯很好吃。（禮貌）　<span class="mute">（要接：禮貌）</span></li><li><span lang="ja">先生は 忙しくない。</span>　老師不忙。　<span class="mute">（要接：否定）</span></li><li><span lang="ja">図書館は 静かだった。</span>　（那時）圖書館很安靜。　<span class="mute">（要接：過去）</span></li></ol></td></tr></table><h4 id="s4">J5-4　誰在哪裡、誰有什麼</h4><table><tr><th>裝進去的材料</th><td>整句（五層）</td></tr><tr><th>第 1 層開的「我要表達什麼」</th><td>做一件事、描述狀態、表示存在</td></tr><tr><th>第 2 層開的「哪一種句子」</th><td>誰做什麼、誰是什麼、誰怎麼樣、誰在哪裡、誰有什麼</td></tr><tr><th>第 3 層</th><td>誰、做什麼／是什麼／怎麼樣、什麼／哪裡；每一格先排幾個詞，其他的從詞庫拿（只列放得進這一句的）</td></tr><tr><th>詞後面的小字</th><td>系統貼好，看得到是哪一個、什麼用法，不能換</td></tr><tr><th>這一站開的意思（第 4 層）</th><td>否定、過去、禮貌　→ 排成一排</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">先生は 図書館に います。</span>　老師在圖書館。（禮貌）　<span class="mute">（要接：禮貌）</span></li><li><span lang="ja">友達は 家に いない。</span>　朋友不在家。　<span class="mute">（要接：否定）</span></li><li><span lang="ja">私は 車が ない。</span>　我沒有車子。　<span class="mute">（要接：否定）</span></li></ol></td></tr></table><h4 id="s5">J5-5　★問、否定</h4><table><tr><th>裝進去的材料</th><td>整句（五層）</td></tr><tr><th>第 1 層開的「我要表達什麼」</th><td>做一件事、描述狀態、表示存在、詢問事情、否定事情</td></tr><tr><th>第 2 層開的「哪一種句子」</th><td>誰做什麼、誰是什麼、誰怎麼樣、誰在哪裡、誰有什麼</td></tr><tr><th>第 3 層</th><td>誰、做什麼／是什麼／怎麼樣、什麼／哪裡；每一格先排幾個詞，其他的從詞庫拿（只列放得進這一句的）</td></tr><tr><th>詞後面的小字</th><td>系統貼好，看得到是哪一個、什麼用法，不能換</td></tr><tr><th>這一站開的意思（第 4 層）</th><td>否定、過去、禮貌、疑問　→ 排成一排</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">友達は 魚を 食べますか。</span>　朋友吃魚嗎？（禮貌）　<span class="mute">（要接：禮貌＋疑問）</span></li><li><span lang="ja">先生は 医者？</span>　老師是醫生嗎？　<span class="mute">（要接：疑問）</span></li><li><span lang="ja">友達は 学校に いませんか。</span>　朋友不在學校嗎？（禮貌）　<span class="mute">（要接：禮貌＋否定＋疑問）</span></li></ol></td></tr><tr><th>小考（沒看過的詞、不給提示；全部答對才算做完）</th><td><ol><li><b>〔看日文選中文〕</b>「友達は コーヒーを 飲みませんでした。」是什麼意思？<br>朋友不喝咖啡。（禮貌）　／　朋友喝了咖啡。（禮貌）　／　朋友沒喝咖啡。　／　<b>朋友沒喝咖啡。（禮貌）（對）</b><br><span class="mute">答完顯示：朋友沒喝咖啡。（禮貌）　｜記在規則：看日文懂意思</span></li><li><b>〔看日文選中文〕</b>「部屋は 静かじゃない。」是什麼意思？<br><b>房間不安靜。（對）</b>　／　房間不安靜。（禮貌）　／　房間很安靜。　／　（那時）房間不安靜。<br><span class="mute">答完顯示：房間不安靜。　｜記在規則：看日文懂意思</span></li></ol></td></tr></table><h4 id="sp1">J5-6　★小字自己選</h4><table><tr><th>裝進去的材料</th><td>整句（五層）</td></tr><tr><th>第 1 層開的「我要表達什麼」</th><td>做一件事、描述狀態、表示存在、詢問事情、否定事情</td></tr><tr><th>第 2 層開的「哪一種句子」</th><td>誰做什麼、誰是什麼、誰怎麼樣、誰在哪裡、誰有什麼</td></tr><tr><th>第 3 層</th><td>誰、做什麼／是什麼／怎麼樣、什麼／哪裡；每一格先排幾個詞，其他的從詞庫拿（只列放得進這一句的）</td></tr><tr><th>詞後面的小字</th><td><b>學的人自己選</b>（誰後面 は／も／が；東西後面 を／も；去的地方 に／へ），換了中文跟著變</td></tr><tr><th>這一站開的意思（第 4 層）</th><td>否定、過去、禮貌、疑問　→ 排成一排</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">私も 御飯を 食べます。</span>　我也吃飯。（禮貌）　<span class="mute">（要接：禮貌）</span></li><li><span lang="ja">友達が コーヒーを 飲んだ。</span>　是朋友喝了咖啡。　<span class="mute">（要接：過去）</span></li><li><span lang="ja">先生は 学校へ 行きました。</span>　老師去了學校（往那邊）。（禮貌）　<span class="mute">（要接：禮貌＋過去）</span></li><li><span lang="ja">私は 魚も 食べない。</span>　我魚也不吃。　<span class="mute">（要接：否定）</span></li></ol></td></tr><tr><th>小考（沒看過的詞、不給提示；全部答對才算做完）</th><td><ol><li><b>〔這裡貼哪一個〕</b>「朋友讀書。」這一句，空格要貼哪一個？　<span lang="ja">友達は 本＿ 読む。</span><br><span lang="ja">に</span>　／　<span lang="ja">へ</span>　／　<b><span lang="ja">を</span>（對）</b><br><span class="mute">答完顯示：貼「を」。を：被做的那個東西。念 o。　｜記在規則：小字「を」貼在哪</span></li><li><b>〔這裡貼哪一個〕</b>「老師在圖書館。」這一句，空格要貼哪一個？　<span lang="ja">先生は 図書館＿ いる。</span><br><span lang="ja">で</span>　／　<b><span lang="ja">に</span>（對）</b>　／　<span lang="ja">を</span><br><span class="mute">答完顯示：貼「に」。人、東西在哪裡，貼 に；在哪裡做事，貼 で。　｜記在規則：小字「に」貼在哪</span></li><li><b>〔這裡貼哪一個〕</b>「我有車子。」這一句，空格要貼哪一個？　<span lang="ja">私は 車＿ ある。</span><br><b><span lang="ja">が</span>（對）</b>　／　<span lang="ja">へ</span>　／　<span lang="ja">を</span><br><span class="mute">答完顯示：貼「が」。有什麼，前面貼 が。人、動物用 いる，東西用 ある。　｜記在規則：小字「が」貼在哪</span></li><li><b>〔這裡貼哪一個〕</b>「朋友去車站。」這一句，空格要貼哪一個？　<span lang="ja">友達は 駅＿ 行く。</span><br><span lang="ja">で</span>　／　<b><span lang="ja">に</span>（對）</b>　／　<span lang="ja">を</span><br><span class="mute">答完顯示：貼「に」。去哪裡，に、へ 都可以。に 是到的那個點，へ 是往那個方向。　｜記在規則：小字「に」貼在哪</span></li></ol></td></tr></table><h4 id="s6">J5-7　★加上時間、地方、跟誰、想法</h4><table><tr><th>裝進去的材料</th><td>整句（五層）</td></tr><tr><th>第 1 層開的「我要表達什麼」</th><td>做一件事、描述狀態、表示存在、詢問事情、否定事情、表達想法</td></tr><tr><th>第 2 層開的「哪一種句子」</th><td>誰做什麼、誰是什麼、誰怎麼樣、誰在哪裡、誰有什麼</td></tr><tr><th>第 3 層</th><td>誰、做什麼／是什麼／怎麼樣、什麼／哪裡，再加「什麼時候」「在哪裡做」「跟誰」；每一格先排幾個詞，其他的從詞庫拿（只列放得進這一句的）</td></tr><tr><th>詞後面的小字</th><td><b>學的人自己選</b>（誰後面 は／も／が；東西後面 を／も；去的地方 に／へ），換了中文跟著變</td></tr><tr><th>這一站開的意思（第 4 層）</th><td>否定、過去、禮貌、疑問、想…、能…　→ 排成一排</td></tr><tr><th>要自己接出來的句子</th><td><ol><li><span lang="ja">私は 昨日 レストランで 御飯を 食べました。</span>　我昨天在餐廳吃了飯。（禮貌）　<span class="mute">（要接：禮貌）</span></li><li><span lang="ja">私は 友達と 学校に 行きます。</span>　我跟朋友去學校。（禮貌）　<span class="mute">（要接：禮貌）</span></li><li><span lang="ja">私は コーヒーを 飲みたい。</span>　我想喝咖啡。　<span class="mute">（要接：想…）</span></li><li><span lang="ja">友達は 明日 学校に 行く？</span>　朋友明天去學校嗎？　<span class="mute">（要接：疑問）</span></li></ol></td></tr><tr><th>小考（沒看過的詞、不給提示；全部答對才算做完）</th><td><ol><li><b>〔這裡貼哪一個〕</b>「我在餐廳吃飯。」這一句，空格要貼哪一個？　<span lang="ja">私は レストラン＿ 御飯を 食べる。</span><br><b><span lang="ja">で</span>（對）</b>　／　<span lang="ja">に</span>　／　<span lang="ja">を</span><br><span class="mute">答完顯示：貼「で」。人、東西在哪裡，貼 に；在哪裡做事，貼 で。　｜記在規則：小字「で」貼在哪</span></li><li><b>〔這裡貼哪一個〕</b>「我跟朋友去學校。」這一句，空格要貼哪一個？　<span lang="ja">私は 友達＿ 学校に 行く。</span><br><span lang="ja">で</span>　／　<b><span lang="ja">と</span>（對）</b>　／　<span lang="ja">を</span><br><span class="mute">答完顯示：貼「と」。と：跟誰一起；A 和 B（全部列出來）。　｜記在規則：小字「と」貼在哪</span></li><li><b>〔看日文選中文〕</b>「先生は 昨日 図書館で 新聞を 読みませんでした。」是什麼意思？<br>老師昨天不想在圖書館讀報紙。（禮貌）　／　老師昨天在圖書館讀了報紙。（禮貌）　／　老師昨天沒在圖書館讀報紙。　／　<b>老師昨天沒在圖書館讀報紙。（禮貌）（對）</b><br><span class="mute">答完顯示：老師昨天沒在圖書館讀報紙。（禮貌）　｜記在規則：看日文懂意思</span></li></ol></td></tr></table>
+
+<h2>4. 審查（內容對不對）</h2>
+<p><b>獨立的變化檢查：</b>查了 21933 句（寫法＋念法）；對不上 0 句；型有疑問 0 個；這一支沒有算的組合 0 句（0 種）</p>
+<p>為什麼做：ChatGPT 看了 v2 之後排的第一件事是「審查 34 站的日文、中文、接續和猜題」，並提醒「不能只因為程式把詞分進某一型，就認定整套變化正確」（ある、いい）。使用者：「你『必須』好好修正」。</p><p>做這份審查的是 Claude（AI）。沒有日文老師看過；正式開放給初學者之前，還是要找人看一次。</p><h4>一、變化（接續）：用另一套獨立的算法全部重算</h4><ul><li>工具：<code>scripts/1109/tail/audit_j_forms.mjs</code>。它不用 B1 的任何規則，自己從「原形＋是哪一型」算出每一種樣子，再跟 J 用得到的每一句比（寫法和念法都比）。</li><li>範圍：詞庫 256 個詞 × J 的站會開到的 14 種意思的全部組合（詞庫的詞可以借到任何一站，所以每個詞都查）。</li><li>結果：<b>查了 21,933 句，對不上 0 句；型標錯 0 個。</b></li><li>特別看過的：ある（否定 ない、なかった）、いい（よくない、よかった、よさそう）、行く（行った、行って）、来る（念法 く／き／こ）、する和「～する」（能＝できる）、「る」結尾卻是換字型的六個（帰る、入る、走る、切る、知る、要る）。</li><li>這支檢查已經接進測試（<code>universeLearn.test.ts</code>），之後 B1 的資料一改就會重跑。</li></ul><h4>二、型（語法分類）</h4><ul><li>拿掉型 30 個：「る」前面都是 i、e 的音。換字型 74 個：尾巴都是會換的那九個字。換尾型 60 個：都以「い」結尾。全部符合。</li><li>「怎麼看出是哪一型」那兩站講的規則（最後不是る→換字型；る前面不是 i、e→換字型；是 i、e→多半拿掉型，六個要個別記）拿詞庫 111 個動詞逐一對過，沒有反例。</li><li>形容詞：結尾是「い」卻是不動型的，詞庫裡是 きれい、嫌い 兩個（有名 的念法結尾是い，但寫出來不是，照寫法判斷沒問題）。</li></ul><h4>三、中文</h4><ul><li>256 個詞的中文和「否定、過去、否定＋過去、禮貌」四種中文逐行讀過，沒有翻錯的。</li><li>看到、但屬於 B1 資料、J 沒有去改的（使用者 說不要動 B）：</li><li>幾組不同的詞中文一樣：貸す／借りる 都寫「借」（B1 另有一行小字分「借給別人／跟別人借」），降りる／降る 都寫「下」，開く／つける 都寫「開」，する／やる／作る 都寫「做」。J 的詞庫把那行小字放在滑鼠停留的提示裡。</li><li>疲れる 的「否定＋過去」中文跟「否定」一樣（都寫不累）；持つ 的過去寫「拿著了」。</li><li>A3 貼紙 52 句逐句讀過，日文沒有錯。一句中文可以更準：「ドアが 開きます」寫「門開了」，比較準的是「門會開／門打開」。A3 不是 J 的資料，沒有改。</li></ul><h4>四、J 自己拼出來的東西</h4><ul><li><b>先猜再看</b>：題目和答案都是從那一句的尾巴說明算出來的。查到兩種會出錯的情況，已經擋掉（不出題）：①整個詞換掉的（ある→ない）②同一個意思的其他講法沒有尾巴說明的（食べて、おいしくありません）。</li><li><b>小考的錯選項</b>：用「另一型的變法」套出來的假樣子（食べらない、読ない、寒いない、便利くない）。每一個都對過不是那個詞真的有的說法（測試會擋）。</li><li><b>句子世界</b>：</li><li>時間和句尾：選「昨天」句子一開始就是過去、不出現「過去」那顆；選「明天」也不出現。原本選了昨天卻能排出「私は 昨日 御飯を 食べる」，這是錯的，已改。</li><li>「誰在哪裡」「誰有什麼」只開否定、過去、禮貌、疑問（不開想…、能…）。</li><li>加時間只給「誰做什麼、誰在哪裡、誰怎麼樣」（「朋友昨天是學生」不是平常會講的話）。</li><li>動作配什麼東西、在哪裡做、能不能加「跟誰」，27 個動作逐個標；形容的詞可以講誰、講什麼，30 個逐個標。「高い」沒有放進句子世界（講東西是「貴」，但詞庫的中文是「高」）。</li><li>中文是照規則拼的：東西接在動作後面、「不／沒／想／能」排在「跟誰、在哪裡」前面、小字換了中文跟著變（も＝也、が＝是…、へ＝往那邊）。</li><li>用程式把最後一站做得出來的句子掃過（抽樣的選法 38,451 種、一百二十多萬句）：中文沒有漏詞、昨天的都是過去、明天的都不是過去。<b>句子自不自然沒有人看過。</b></li><li><b>連接世界「這裡貼哪一個」</b>：18 題的錯選項逐題挑過，避開「也講得通、只是意思不同」的（例：ドアが 開きます 不拿 を 當錯的，因為讀成 ひらきます 時講得通）；意思會變的選項（まで、と）選了會講變成什麼意思。</li></ul><h4>五、還沒有做到的</h4><ul><li>沒有日文老師看過。B1 的例句、A3 的句子、句子世界拼出來的句子，自不自然都是 AI 判斷。</li><li>句子世界的中文遇到比較複雜的組合還是生硬（例：「（那時）我今天飯也想吃。」）。</li><li>口氣那 55 句不在 J 的範圍，沒有審。</li></ul>
+
+<h2>5. 詞的語意分類（256 個詞）</h2>
+<p>照你給的 8 大類。一個詞可以在不只一類：<span lang="ja">本</span>（書）、<span lang="ja">辞書</span>（字典）、<span lang="ja">学校</span>（學校）、<span lang="ja">大学</span>（大學）、<span lang="ja">図書館</span>（圖書館）。</p>
+<table><tr><th>大類</th><th>小類</th><th>詞</th></tr><tr><td rowspan="3">人物</td><td>身分</td><td><span lang="ja">学生</span>（學生）、<span lang="ja">留学生</span>（留學生）、<span lang="ja">外国人</span>（外國人）、<span lang="ja">子供</span>（小孩）、<span lang="ja">大人</span>（大人）、<span lang="ja">男の子</span>（男孩）、<span lang="ja">女の子</span>（女孩）</td></tr><tr><td>關係</td><td><span lang="ja">友達</span>（朋友）、<span lang="ja">兄</span>（哥哥）、<span lang="ja">姉</span>（姊姊）、<span lang="ja">弟</span>（弟弟）、<span lang="ja">妹</span>（妹妹）</td></tr><tr><td>職業</td><td><span lang="ja">先生</span>（老師）、<span lang="ja">医者</span>（醫生）、<span lang="ja">警官</span>（警察）</td></tr><tr><td rowspan="4">事物</td><td>日常用品</td><td><span lang="ja">傘</span>（傘）、<span lang="ja">かばん</span>（包包）、<span lang="ja">時計</span>（時鐘）、<span lang="ja">財布</span>（錢包）、<span lang="ja">かぎ</span>（鑰匙）、<span lang="ja">眼鏡</span>（眼鏡）</td></tr><tr><td>學習用品</td><td><span lang="ja">本</span>（書）、<span lang="ja">辞書</span>（字典）、<span lang="ja">鉛筆</span>（鉛筆）</td></tr><tr><td>交通工具</td><td><span lang="ja">車</span>（車子）、<span lang="ja">自転車</span>（腳踏車）</td></tr><tr><td>資訊</td><td><span lang="ja">本</span>（書）、<span lang="ja">辞書</span>（字典）、<span lang="ja">雑誌</span>（雜誌）、<span lang="ja">新聞</span>（報紙）、<span lang="ja">写真</span>（照片）、<span lang="ja">手紙</span>（信）</td></tr><tr><td rowspan="4">地點</td><td>建築</td><td><span lang="ja">家</span>（家）、<span lang="ja">部屋</span>（房間）</td></tr><tr><td>公共場所</td><td><span lang="ja">学校</span>（學校）、<span lang="ja">大学</span>（大學）、<span lang="ja">図書館</span>（圖書館）、<span lang="ja">病院</span>（醫院）、<span lang="ja">駅</span>（車站）、<span lang="ja">公園</span>（公園）、<span lang="ja">郵便局</span>（郵局）</td></tr><tr><td>商業場所</td><td><span lang="ja">銀行</span>（銀行）、<span lang="ja">会社</span>（公司）、<span lang="ja">店</span>（店）、<span lang="ja">レストラン</span>（餐廳）、<span lang="ja">喫茶店</span>（咖啡店）、<span lang="ja">デパート</span>（百貨公司）</td></tr><tr><td>學習的地方</td><td><span lang="ja">学校</span>（學校）、<span lang="ja">大学</span>（大學）、<span lang="ja">図書館</span>（圖書館）</td></tr><tr><td rowspan="3">時間</td><td>星期</td><td><span lang="ja">月曜日</span>（星期一）、<span lang="ja">火曜日</span>（星期二）、<span lang="ja">水曜日</span>（星期三）、<span lang="ja">木曜日</span>（星期四）、<span lang="ja">金曜日</span>（星期五）、<span lang="ja">土曜日</span>（星期六）、<span lang="ja">日曜日</span>（星期日）</td></tr><tr><td>日期</td><td><span lang="ja">休み</span>（休息日）、<span lang="ja">誕生日</span>（生日）</td></tr><tr><td>天氣</td><td><span lang="ja">雨</span>（雨天）、<span lang="ja">晴れ</span>（晴天）、<span lang="ja">曇り</span>（陰天）</td></tr><tr><td rowspan="3">食物</td><td>主食</td><td><span lang="ja">御飯</span>（飯）、<span lang="ja">パン</span>（麵包）、<span lang="ja">お弁当</span>（便當）</td></tr><tr><td>飲料</td><td><span lang="ja">水</span>（水）、<span lang="ja">お茶</span>（茶）、<span lang="ja">コーヒー</span>（咖啡）、<span lang="ja">牛乳</span>（牛奶）、<span lang="ja">お酒</span>（酒）</td></tr><tr><td>食材</td><td><span lang="ja">肉</span>（肉）、<span lang="ja">魚</span>（魚）、<span lang="ja">野菜</span>（蔬菜）、<span lang="ja">果物</span>（水果）、<span lang="ja">卵</span>（蛋）</td></tr><tr><td rowspan="10">動作</td><td>移動</td><td><span lang="ja">行く</span>（去）、<span lang="ja">来る</span>（來）、<span lang="ja">帰る</span>（回去）、<span lang="ja">歩く</span>（走路）、<span lang="ja">走る</span>（跑）、<span lang="ja">泳ぐ</span>（游泳）、<span lang="ja">飛ぶ</span>（飛）、<span lang="ja">乗る</span>（搭）、<span lang="ja">降りる</span>（下）、<span lang="ja">入る</span>（進去）、<span lang="ja">出る</span>（出去）、<span lang="ja">出かける</span>（出門）、<span lang="ja">着く</span>（到）、<span lang="ja">登る</span>（爬）、<span lang="ja">渡る</span>（過）、<span lang="ja">曲がる</span>（轉彎）、<span lang="ja">止まる</span>（停）、<span lang="ja">散歩する</span>（散步）</td></tr><tr><td>生活</td><td><span lang="ja">食べる</span>（吃）、<span lang="ja">飲む</span>（喝）、<span lang="ja">起きる</span>（起床）、<span lang="ja">寝る</span>（睡覺）、<span lang="ja">洗う</span>（洗）、<span lang="ja">浴びる</span>（淋）、<span lang="ja">磨く</span>（刷）、<span lang="ja">着る</span>（穿）、<span lang="ja">脱ぐ</span>（脫）、<span lang="ja">はく</span>（穿）、<span lang="ja">締める</span>（繫）、<span lang="ja">掃除する</span>（打掃）、<span lang="ja">休む</span>（休息）、<span lang="ja">住む</span>（住）、<span lang="ja">座る</span>（坐）、<span lang="ja">立つ</span>（站）、<span lang="ja">遊ぶ</span>（玩）、<span lang="ja">買う</span>（買）、<span lang="ja">作る</span>（做）、<span lang="ja">吸う</span>（吸）、<span lang="ja">待つ</span>（等）、<span lang="ja">会う</span>（見面）、<span lang="ja">歌う</span>（唱歌）、<span lang="ja">撮る</span>（拍）、<span lang="ja">弾く</span>（彈）、<span lang="ja">並ぶ</span>（排隊）、<span lang="ja">差す</span>（撐）</td></tr><tr><td>工作</td><td><span lang="ja">働く</span>（工作）、<span lang="ja">勤める</span>（上班）、<span lang="ja">使う</span>（用）、<span lang="ja">コピーする</span>（影印）、<span lang="ja">売る</span>（賣）</td></tr><tr><td>學習</td><td><span lang="ja">勉強する</span>（讀書）、<span lang="ja">習う</span>（學）、<span lang="ja">教える</span>（教）、<span lang="ja">覚える</span>（記住）、<span lang="ja">練習する</span>（練習）、<span lang="ja">読む</span>（讀）、<span lang="ja">書く</span>（寫）</td></tr><tr><td>感官、說話</td><td><span lang="ja">見る</span>（看）、<span lang="ja">見せる</span>（給人看）、<span lang="ja">聞く</span>（聽）、<span lang="ja">話す</span>（說話）、<span lang="ja">言う</span>（說）、<span lang="ja">呼ぶ</span>（叫）、<span lang="ja">答える</span>（回答）、<span lang="ja">頼む</span>（拜託）</td></tr><tr><td>拿和給</td><td><span lang="ja">上げる</span>（給）、<span lang="ja">貸す</span>（借）、<span lang="ja">借りる</span>（借）、<span lang="ja">返す</span>（還）、<span lang="ja">渡す</span>（交給）、<span lang="ja">取る</span>（拿）、<span lang="ja">持つ</span>（拿著）、<span lang="ja">出す</span>（拿出來）、<span lang="ja">入れる</span>（放進去）、<span lang="ja">置く</span>（放）、<span lang="ja">並べる</span>（排好）、<span lang="ja">無くす</span>（弄丟）、<span lang="ja">忘れる</span>（忘記）</td></tr><tr><td>動手開關</td><td><span lang="ja">開ける</span>（打開）、<span lang="ja">閉める</span>（關上）、<span lang="ja">つける</span>（開）、<span lang="ja">かける</span>（打）、<span lang="ja">押す</span>（按）、<span lang="ja">引く</span>（拉）、<span lang="ja">切る</span>（切）、<span lang="ja">貼る</span>（貼）</td></tr><tr><td>自己發生的事</td><td><span lang="ja">開く</span>（開）、<span lang="ja">閉まる</span>（關）、<span lang="ja">消える</span>（熄）、<span lang="ja">始まる</span>（開始）、<span lang="ja">終わる</span>（結束）、<span lang="ja">咲く</span>（開花）、<span lang="ja">降る</span>（下）、<span lang="ja">晴れる</span>（放晴）、<span lang="ja">曇る</span>（變陰天）、<span lang="ja">吹く</span>（吹）、<span lang="ja">かかる</span>（花）、<span lang="ja">生まれる</span>（出生）、<span lang="ja">死ぬ</span>（死）、<span lang="ja">なる</span>（變成）、<span lang="ja">疲れる</span>（累）、<span lang="ja">困る</span>（傷腦筋）、<span lang="ja">違う</span>（不一樣）</td></tr><tr><td>有、會、懂</td><td><span lang="ja">ある</span>（有）、<span lang="ja">いる</span>（在）、<span lang="ja">要る</span>（需要）、<span lang="ja">できる</span>（會）、<span lang="ja">分かる</span>（懂）、<span lang="ja">知る</span>（知道）</td></tr><tr><td>做</td><td><span lang="ja">する</span>（做）、<span lang="ja">やる</span>（做）</td></tr><tr><td rowspan="6">性質</td><td>顏色</td><td><span lang="ja">青い</span>（藍）、<span lang="ja">赤い</span>（紅）、<span lang="ja">黄色い</span>（黃）、<span lang="ja">黒い</span>（黑）、<span lang="ja">白い</span>（白）</td></tr><tr><td>大小</td><td><span lang="ja">大きい</span>（大）、<span lang="ja">小さい</span>（小）、<span lang="ja">長い</span>（長）、<span lang="ja">短い</span>（短）、<span lang="ja">高い</span>（高）、<span lang="ja">低い</span>（低）、<span lang="ja">広い</span>（寬）、<span lang="ja">狭い</span>（窄）、<span lang="ja">太い</span>（粗）、<span lang="ja">細い</span>（細）、<span lang="ja">厚い</span>（厚）、<span lang="ja">薄い</span>（薄）、<span lang="ja">重い</span>（重）、<span lang="ja">軽い</span>（輕）、<span lang="ja">丸い</span>（圓）、<span lang="ja">多い</span>（多）、<span lang="ja">少ない</span>（少）、<span lang="ja">近い</span>（近）、<span lang="ja">遠い</span>（遠）</td></tr><tr><td>溫度</td><td><span lang="ja">暑い</span>（熱）、<span lang="ja">寒い</span>（冷）、<span lang="ja">涼しい</span>（涼快）、<span lang="ja">暖かい</span>（暖和）、<span lang="ja">熱い</span>（燙）、<span lang="ja">冷たい</span>（冰）、<span lang="ja">ぬるい</span>（溫）</td></tr><tr><td>感受</td><td><span lang="ja">おいしい</span>（好吃）、<span lang="ja">まずい</span>（難吃）、<span lang="ja">甘い</span>（甜）、<span lang="ja">辛い</span>（辣）、<span lang="ja">痛い</span>（痛）、<span lang="ja">うるさい</span>（吵）、<span lang="ja">明るい</span>（亮）、<span lang="ja">暗い</span>（暗）、<span lang="ja">汚い</span>（髒）、<span lang="ja">きれい</span>（漂亮）、<span lang="ja">危ない</span>（危險）、<span lang="ja">静か</span>（安靜）、<span lang="ja">賑やか</span>（熱鬧）</td></tr><tr><td>新舊快慢</td><td><span lang="ja">新しい</span>（新）、<span lang="ja">古い</span>（舊）、<span lang="ja">早い</span>（早）、<span lang="ja">速い</span>（快）、<span lang="ja">遅い</span>（慢）、<span lang="ja">強い</span>（強）、<span lang="ja">弱い</span>（弱）、<span lang="ja">安い</span>（便宜）</td></tr><tr><td>好壞難易</td><td><span lang="ja">いい</span>（好）、<span lang="ja">悪い</span>（壞）、<span lang="ja">難しい</span>（難）、<span lang="ja">易しい</span>（簡單）、<span lang="ja">便利</span>（方便）、<span lang="ja">丈夫</span>（堅固）、<span lang="ja">大丈夫</span>（沒問題）、<span lang="ja">大切</span>（重要）</td></tr><tr><td rowspan="3">狀態</td><td>情緒</td><td><span lang="ja">好き</span>（喜歡）、<span lang="ja">嫌い</span>（討厭）、<span lang="ja">大好き</span>（超喜歡）、<span lang="ja">楽しい</span>（開心）、<span lang="ja">つまらない</span>（無聊）、<span lang="ja">おもしろい</span>（好玩）、<span lang="ja">欲しい</span>（想要）、<span lang="ja">かわいい</span>（可愛）</td></tr><tr><td>能力</td><td><span lang="ja">上手</span>（拿手）、<span lang="ja">下手</span>（不拿手）</td></tr><tr><td>特徵</td><td><span lang="ja">元気</span>（有精神）、<span lang="ja">忙しい</span>（忙）、<span lang="ja">暇</span>（有空）、<span lang="ja">有名</span>（出名）、<span lang="ja">若い</span>（年輕）</td></tr></table>
+
+<h2>6. 32 種意思：分級、在哪幾站</h2>
+<table><tr><th>級</th><th>取捨的標準</th><th>幾種</th></tr><tr><td>必學</td><td>每一句話都躲不掉的四件事：是不是、什麼時候、對誰講、是不是在問。</td><td>4</td></tr><tr><td>選學</td><td>日常很快會用到，而且接法只比必學多一步。</td><td>10</td></tr><tr><td>進階擴充</td><td>有用，但要先把前面的接熟；之後再排進站裡，現在只在自由實驗室。</td><td>15</td></tr><tr><td>暫不納入</td><td>初學用不到，或用錯會失禮（命令），或句子的結構會整個變（被動、使役）。</td><td>3</td></tr></table>
+<p class="mute">站的寫法：J1-9＝動詞世界第 9 站。連接世界的小字不在這張表。</p>
+<table><tr><th>區</th><th>意思</th><th>級</th><th>有開的站</th></tr><tr><td>句子意思</td><td>否定</td><td>必學</td><td>J1-1、J1-2、J1-3、J1-4、J1-5、J1-6、J1-7、J1-8、J1-9、J1-10、J1-11、J1-12、J2-1、J2-2、J2-3、J2-4、J2-5、J2-6、J2-7、J2-8、J3-1、J3-2、J3-3、J3-4、J5-1、J5-2、J5-3、J5-4、J5-5、J5-6、J5-7</td></tr><tr><td>句子意思</td><td>疑問</td><td>必學</td><td>J1-9、J1-10、J1-11、J1-12、J2-8、J3-4、J5-5、J5-6、J5-7</td></tr><tr><td>句子意思</td><td>什麼</td><td>進階擴充</td><td>—（只在自由實驗室）</td></tr><tr><td>句子意思</td><td>哪裡</td><td>進階擴充</td><td>—（只在自由實驗室）</td></tr><tr><td>句子意思</td><td>程度</td><td>進階擴充</td><td>—（只在自由實驗室）</td></tr><tr><td>時間</td><td>過去</td><td>必學</td><td>J1-1、J1-2、J1-3、J1-4、J1-5、J1-6、J1-7、J1-8、J1-9、J1-10、J1-11、J1-12、J2-1、J2-2、J2-3、J2-4、J2-5、J2-6、J2-7、J2-8、J3-1、J3-2、J3-3、J3-4、J5-1、J5-2、J5-3、J5-4、J5-5、J5-6、J5-7</td></tr><tr><td>時間</td><td>正在…</td><td>選學</td><td>J1-10、J1-11、J1-12</td></tr><tr><td>時間</td><td>…過</td><td>選學</td><td>J1-10、J1-11、J1-12</td></tr><tr><td>時間</td><td>已經</td><td>進階擴充</td><td>—（只在自由實驗室）</td></tr><tr><td>時間</td><td>還</td><td>進階擴充</td><td>—（只在自由實驗室）</td></tr><tr><td>時間</td><td>…掉了</td><td>進階擴充</td><td>—（只在自由實驗室）</td></tr><tr><td>時間</td><td>現在的樣子</td><td>進階擴充</td><td>—（只在自由實驗室）</td></tr><tr><td>說話方式</td><td>禮貌</td><td>必學</td><td>J1-1、J1-2、J1-3、J1-4、J1-5、J1-6、J1-7、J1-8、J1-9、J1-10、J1-11、J1-12、J2-1、J2-2、J2-3、J2-4、J2-5、J2-6、J2-7、J2-8、J3-1、J3-2、J3-3、J3-4、J5-1、J5-2、J5-3、J5-4、J5-5、J5-6、J5-7</td></tr><tr><td>說話方式</td><td>請…</td><td>選學</td><td>J1-11、J1-12</td></tr><tr><td>說話方式</td><td>…吧</td><td>選學</td><td>J1-11、J1-12</td></tr><tr><td>說話方式</td><td>幫我…</td><td>進階擴充</td><td>—（只在自由實驗室）</td></tr><tr><td>說話方式</td><td>快…！</td><td>暫不納入</td><td>—（只在自由實驗室）</td></tr><tr><td>進階表達</td><td>想…</td><td>選學</td><td>J1-12、J5-7</td></tr><tr><td>進階表達</td><td>能…</td><td>選學</td><td>J1-12、J5-7</td></tr><tr><td>進階表達</td><td>猜測</td><td>選學</td><td>J1-12、J2-8、J3-4</td></tr><tr><td>進階表達</td><td>必須…</td><td>進階擴充</td><td>—（只在自由實驗室）</td></tr><tr><td>進階表達</td><td>可以…</td><td>進階擴充</td><td>—（只在自由實驗室）</td></tr><tr><td>進階表達</td><td>不可以…</td><td>進階擴充</td><td>—（只在自由實驗室）</td></tr><tr><td>進階表達</td><td>最好…</td><td>進階擴充</td><td>—（只在自由實驗室）</td></tr><tr><td>進階表達</td><td>原因</td><td>選學</td><td>J1-12、J2-8、J3-4</td></tr><tr><td>進階表達</td><td>…的話</td><td>選學</td><td>J1-12</td></tr><tr><td>進階表達</td><td>為了…</td><td>進階擴充</td><td>—（只在自由實驗室）</td></tr><tr><td>進階表達</td><td>就算…也</td><td>進階擴充</td><td>—（只在自由實驗室）</td></tr><tr><td>進階表達</td><td>被人…</td><td>暫不納入</td><td>—（只在自由實驗室）</td></tr><tr><td>進階表達</td><td>讓人…</td><td>暫不納入</td><td>—（只在自由實驗室）</td></tr><tr><td>進階表達</td><td>名字前面</td><td>選學</td><td>J3-4</td></tr><tr><td>進階表達</td><td>變化</td><td>進階擴充</td><td>—（只在自由實驗室）</td></tr></table>
+
+<h2>7. 學會了沒，怎麼記</h2>
+<ul>
+<li>每一題（先猜、觀察、是哪一型、小考、複習）答完都記一筆：哪一條規則、對還是錯、時間。規則 24 條：動作的詞：尾巴拿掉型怎麼接、動作的詞：尾巴換字型怎麼接、動作的詞：例外（來、做）、看出動作的詞是哪一型、形容的詞：換尾型怎麼接、形容的詞：不動型怎麼接、看出形容的詞是哪一型、名字怎麼接、看日文懂意思、自己把字排出來、小字「は」貼在哪、小字「が」貼在哪、小字「を」貼在哪、小字「に」貼在哪、小字「で」貼在哪、小字「へ」貼在哪、小字「と」貼在哪、小字「も」貼在哪、小字「の」貼在哪、小字「から」貼在哪、小字「まで」貼在哪、小字「までに」貼在哪、小字「や」貼在哪、小字「か」貼在哪。</li>
+<li>一條規則的狀況：還沒考過／練習中／常錯（錯兩題以上、而且最近沒連對兩題）／穩了（連續答對三題）。</li>
+<li>答錯的題：同一輪排到最後再問一次；放進「還沒補回來的錯題」，之後要再答對兩次才拿掉。</li>
+<li>隔天以後打開：先跳「複習」，最多 5 題，先出還沒補回來的錯題，再從做完的站、每一型挑一個沒看過的詞出一題（選對的樣子或看日文選中文；每天挑的詞不同）。</li>
+<li>「學習紀錄」面板：每一條規則的狀況、14 個小字各自的狀況、錯題清單（可以「把答錯的再練一次」）、32 種意思的地圖（在哪一站、接出來過沒有）、匯出紀錄（給真人試用後交回來看）、清掉重來。</li>
+</ul>
+
+<h2>8. 句子世界的材料</h2>
+<h3>第 1 層：我要表達什麼 → 第 2 層：哪一種句子</h3>
+<ul><li>做一件事 → 誰做什麼</li><li>描述狀態 → 誰是什麼、誰怎麼樣</li><li>表示存在 → 誰在哪裡、誰有什麼</li><li>詢問事情 → 誰做什麼、誰是什麼、誰怎麼樣、誰在哪裡、誰有什麼</li><li>否定事情 → 誰做什麼、誰是什麼、誰怎麼樣、誰在哪裡、誰有什麼</li><li>表達想法 → 誰做什麼</li></ul>
+<p class="mute">選「詢問事情」先接上疑問（講「我」的話換成講朋友），「否定事情」先接上否定，「表達想法」先接上「想…」。</p>
+<h3>第 3 層：每一格放得進的詞</h3>
+<p>誰：我＋朋友、老師、學生、醫生、留學生、外國人、警察、小孩、大人、哥哥、姊姊、弟弟、妹妹、男孩、女孩。是什麼：學生、老師、醫生、留學生、外國人、警察、小孩、大人、朋友。什麼時候：今天、昨天、明天（只有誰做什麼、誰在哪裡、誰怎麼樣加得上）。</p>
+<table><tr><th>動作</th><th>配什麼</th><th>在哪裡做（で）</th><th>跟誰（と）</th></tr><tr><td><span lang="ja">食べる</span>（吃）</td><td>東西（を）：飯、麵包、魚、水果、肉、蔬菜、蛋、便當</td><td>餐廳、家、學校、公司、咖啡店、公園</td><td>可以</td></tr><tr><td><span lang="ja">飲む</span>（喝）</td><td>東西（を）：水、茶、咖啡、牛奶、酒</td><td>餐廳、咖啡店、家、公司</td><td>可以</td></tr><tr><td><span lang="ja">読む</span>（讀）</td><td>東西（を）：書、報紙、雜誌、信</td><td>圖書館、家、學校、咖啡店</td><td>可以</td></tr><tr><td><span lang="ja">買う</span>（買）</td><td>東西（を）：書、包包、時鐘、麵包、傘、錢包、鉛筆、雜誌、報紙、字典、眼鏡、車子、腳踏車、蔬菜、水果、肉、魚、牛奶、便當</td><td>店、百貨公司、車站</td><td>可以</td></tr><tr><td><span lang="ja">見る</span>（看）</td><td>東西（を）：照片、報紙、雜誌、信、時鐘</td><td>家、學校、公司、圖書館</td><td>可以</td></tr><tr><td><span lang="ja">行く</span>（去）</td><td>去的地方（に／へ）：學校、公司、圖書館、餐廳、家、車站、醫院、銀行、公園、郵局、大學、房間、店、咖啡店、百貨公司</td><td>—</td><td>可以</td></tr><tr><td><span lang="ja">来る</span>（來）</td><td>去的地方（に／へ）：學校、公司、家、圖書館、餐廳、車站、醫院、銀行、公園、郵局、大學、店、咖啡店、百貨公司</td><td>—</td><td>可以</td></tr><tr><td><span lang="ja">書く</span>（寫）</td><td>東西（を）：信</td><td>家、學校、圖書館、咖啡店</td><td>—</td></tr><tr><td><span lang="ja">使う</span>（用）</td><td>東西（を）：字典、鉛筆、包包、傘、眼鏡、車子、腳踏車、鑰匙</td><td>學校、公司、家</td><td>—</td></tr><tr><td><span lang="ja">作る</span>（做）</td><td>東西（を）：飯、便當、麵包</td><td>家、店</td><td>可以</td></tr><tr><td><span lang="ja">洗う</span>（洗）</td><td>東西（を）：車子、蔬菜、水果、包包</td><td>家</td><td>—</td></tr><tr><td><span lang="ja">売る</span>（賣）</td><td>東西（を）：書、車子、蔬菜、水果、魚、肉、麵包、時鐘、包包、傘</td><td>店、百貨公司</td><td>—</td></tr><tr><td><span lang="ja">借りる</span>（借）</td><td>東西（を）：書、傘、字典、腳踏車、車子、鉛筆、鑰匙</td><td>圖書館、學校、公司</td><td>—</td></tr><tr><td><span lang="ja">無くす</span>（弄丟）</td><td>東西（を）：錢包、鑰匙、傘、眼鏡、時鐘、鉛筆</td><td>學校、公司、車站、公園、店</td><td>—</td></tr><tr><td><span lang="ja">撮る</span>（拍）</td><td>東西（を）：照片</td><td>公園、學校、家、車站</td><td>可以</td></tr><tr><td><span lang="ja">入る</span>（進去）</td><td>去的地方（に／へ）：房間、店、咖啡店、餐廳、圖書館、銀行、醫院、百貨公司、大學、學校、公司、郵局、家</td><td>—</td><td>可以</td></tr><tr><td><span lang="ja">着く</span>（到）</td><td>去的地方（に／へ）：車站、學校、公司、家、醫院、大學、公園</td><td>—</td><td>可以</td></tr><tr><td><span lang="ja">寝る</span>（睡覺）</td><td>—</td><td>家、房間</td><td>—</td></tr><tr><td><span lang="ja">起きる</span>（起床）</td><td>—</td><td>—</td><td>—</td></tr><tr><td><span lang="ja">休む</span>（休息）</td><td>—</td><td>家、公園、咖啡店</td><td>—</td></tr><tr><td><span lang="ja">泳ぐ</span>（游泳）</td><td>—</td><td>—</td><td>可以</td></tr><tr><td><span lang="ja">働く</span>（工作）</td><td>—</td><td>公司、銀行、店、醫院、餐廳、百貨公司、郵局、學校</td><td>可以</td></tr><tr><td><span lang="ja">遊ぶ</span>（玩）</td><td>—</td><td>公園、家、學校</td><td>可以</td></tr><tr><td><span lang="ja">勉強する</span>（讀書）</td><td>—</td><td>圖書館、學校、家、大學、咖啡店</td><td>可以</td></tr><tr><td><span lang="ja">練習する</span>（練習）</td><td>—</td><td>學校、家、公園</td><td>可以</td></tr><tr><td><span lang="ja">走る</span>（跑）</td><td>—</td><td>公園</td><td>可以</td></tr><tr><td><span lang="ja">歩く</span>（走路）</td><td>—</td><td>—</td><td>可以</td></tr></table>
+<table><tr><th>形容的詞</th><th>可以講誰、講什麼</th></tr><tr><td><span lang="ja">元気</span>（有精神）</td><td>我、朋友、老師、學生、醫生、留學生、外國人、警察、小孩、大人、哥哥、姊姊、弟弟、妹妹、男孩、女孩</td></tr><tr><td><span lang="ja">忙しい</span>（忙）</td><td>我、朋友、老師、學生、醫生、留學生、外國人、警察、小孩、大人、哥哥、姊姊、弟弟、妹妹、男孩、女孩</td></tr><tr><td><span lang="ja">おいしい</span>（好吃）</td><td>飯、麵包、魚、水果、肉、蔬菜、蛋、便當、水、茶、咖啡、牛奶、酒</td></tr><tr><td><span lang="ja">大きい</span>（大）</td><td>車子、書、包包、時鐘、字典、傘、錢包、鑰匙、鉛筆、雜誌、報紙、照片、眼鏡、腳踏車、信、家、房間、店、公園、學校、醫院</td></tr><tr><td><span lang="ja">新しい</span>（新）</td><td>車子、書、包包、時鐘、字典、傘、錢包、鑰匙、鉛筆、雜誌、報紙、照片、眼鏡、腳踏車、信、家、房間、店、學校</td></tr><tr><td><span lang="ja">静か</span>（安靜）</td><td>學校、公司、圖書館、餐廳、家、車站、醫院、銀行、公園、郵局、大學、房間、店、咖啡店、百貨公司</td></tr><tr><td><span lang="ja">暇</span>（有空）</td><td>我、朋友、老師、學生、醫生、留學生、外國人、警察、小孩、大人、哥哥、姊姊、弟弟、妹妹、男孩、女孩</td></tr><tr><td><span lang="ja">若い</span>（年輕）</td><td>老師、醫生、警察、朋友、哥哥、姊姊</td></tr><tr><td><span lang="ja">有名</span>（出名）</td><td>老師、醫生、學校、公司、圖書館、餐廳、家、車站、醫院、銀行、公園、郵局、大學、房間、店、咖啡店、百貨公司</td></tr><tr><td><span lang="ja">まずい</span>（難吃）</td><td>飯、麵包、魚、水果、肉、蔬菜、蛋、便當、水、茶、咖啡、牛奶、酒</td></tr><tr><td><span lang="ja">甘い</span>（甜）</td><td>水果、麵包、咖啡、茶、牛奶</td></tr><tr><td><span lang="ja">辛い</span>（辣）</td><td>魚、肉、蔬菜、便當</td></tr><tr><td><span lang="ja">小さい</span>（小）</td><td>車子、書、包包、時鐘、字典、傘、錢包、鑰匙、鉛筆、雜誌、報紙、照片、眼鏡、腳踏車、信、家、房間、店、公園</td></tr><tr><td><span lang="ja">古い</span>（舊）</td><td>車子、書、包包、時鐘、字典、傘、錢包、鑰匙、鉛筆、雜誌、報紙、照片、眼鏡、腳踏車、信、家、房間、店、學校</td></tr><tr><td><span lang="ja">重い</span>（重）</td><td>包包、書、字典、車子、腳踏車、時鐘、傘</td></tr><tr><td><span lang="ja">軽い</span>（輕）</td><td>包包、書、字典、腳踏車、時鐘、傘</td></tr><tr><td><span lang="ja">安い</span>（便宜）</td><td>車子、書、包包、時鐘、字典、傘、錢包、鑰匙、鉛筆、雜誌、報紙、照片、眼鏡、腳踏車、信、飯、麵包、魚、水果、肉、蔬菜、蛋、便當、水、茶、咖啡、牛奶、酒</td></tr><tr><td><span lang="ja">賑やか</span>（熱鬧）</td><td>學校、公司、圖書館、餐廳、家、車站、醫院、銀行、公園、郵局、大學、房間、店、咖啡店、百貨公司</td></tr><tr><td><span lang="ja">広い</span>（寬）</td><td>房間、家、公園、店、學校、大學、圖書館、餐廳、咖啡店、百貨公司、醫院、車站</td></tr><tr><td><span lang="ja">狭い</span>（窄）</td><td>房間、家、店、咖啡店、餐廳</td></tr><tr><td><span lang="ja">近い</span>（近）</td><td>學校、公司、圖書館、餐廳、家、車站、醫院、銀行、公園、郵局、大學、房間、店、咖啡店、百貨公司</td></tr><tr><td><span lang="ja">遠い</span>（遠）</td><td>學校、公司、圖書館、餐廳、家、車站、醫院、銀行、公園、郵局、大學、房間、店、咖啡店、百貨公司</td></tr><tr><td><span lang="ja">きれい</span>（漂亮）</td><td>學校、公司、圖書館、餐廳、家、車站、醫院、銀行、公園、郵局、大學、房間、店、咖啡店、百貨公司</td></tr><tr><td><span lang="ja">明るい</span>（亮）</td><td>房間、家、店、圖書館、咖啡店、餐廳</td></tr><tr><td><span lang="ja">暗い</span>（暗）</td><td>房間、家、店</td></tr><tr><td><span lang="ja">便利</span>（方便）</td><td>車站、店、百貨公司、圖書館、車子、腳踏車、字典、包包</td></tr><tr><td><span lang="ja">暑い</span>（熱）</td><td>今天、房間、家</td></tr><tr><td><span lang="ja">寒い</span>（冷）</td><td>今天、房間、家</td></tr><tr><td><span lang="ja">涼しい</span>（涼快）</td><td>今天、房間、家</td></tr><tr><td><span lang="ja">暖かい</span>（暖和）</td><td>今天、房間、家</td></tr></table>
+<h3>詞後面的小字</h3>
+<table><tr><th>位置</th><th>可以選的（都是對的，意思不同）</th><th>「這裡貼哪一個」題的錯選項</th></tr><tr><td>誰後面</td><td><span lang="ja">は</span>＝講的是、<span lang="ja">も</span>＝也、<span lang="ja">が</span>＝就是它</td><td><span lang="ja">を</span>、<span lang="ja">に</span></td></tr><tr><td>被做的東西後面</td><td><span lang="ja">を</span>＝被做的、<span lang="ja">も</span>＝也</td><td><span lang="ja">に</span>、<span lang="ja">へ</span></td></tr><tr><td>去的地方後面</td><td><span lang="ja">に</span>＝到哪裡、<span lang="ja">へ</span>＝往哪邊</td><td><span lang="ja">を</span>、<span lang="ja">で</span></td></tr><tr><td>在的地方後面</td><td><span lang="ja">に</span>＝在哪裡</td><td><span lang="ja">で</span>、<span lang="ja">を</span></td></tr><tr><td>有的東西後面</td><td><span lang="ja">が</span>＝有的、<span lang="ja">も</span>＝也有</td><td><span lang="ja">を</span>、<span lang="ja">へ</span></td></tr><tr><td>做事的地方後面</td><td><span lang="ja">で</span>＝在哪做</td><td><span lang="ja">に</span>、<span lang="ja">を</span></td></tr><tr><td>一起的人後面</td><td><span lang="ja">と</span>＝跟誰</td><td><span lang="ja">を</span>、<span lang="ja">で</span></td></tr></table>
+<h3>規則</h3>
+<ul><li>選「昨天」：句子一開始就是過去，「過去」那顆不出現。選「明天」：「過去」那顆不出現。</li><li>「誰在哪裡」「誰有什麼」只開否定、過去、禮貌、疑問。</li><li>中文照規則拼：東西接在動作後面；「不、沒、想、能」排在「跟誰、在哪裡」前面；小字換了中文跟著變（も＝也、が＝是…、へ＝往那邊）。</li></ul>
+<h3>例句（最後一站做得出來的句子裡挑的）</h3>
+<ul><li><span lang="ja">私は 御飯を 食べます。</span>　我吃飯。（禮貌）　<span class="mute">（接了：禮貌）</span></li><li><span lang="ja">私は 御飯を 食べなかった。</span>　我沒吃飯。　<span class="mute">（接了：否定＋過去）</span></li><li><span lang="ja">私も 御飯を 食べる。</span>　我也吃飯。</li><li><span lang="ja">私も 御飯を 食べない。</span>　我也不吃飯。　<span class="mute">（接了：否定）</span></li><li><span lang="ja">私は 御飯も 食べない。</span>　我飯也不吃。　<span class="mute">（接了：否定）</span></li><li><span lang="ja">友達が コーヒーを 飲んだ。</span>　是朋友喝了咖啡。　<span class="mute">（接了：過去）</span></li><li><span lang="ja">先生は 学校へ 行きました。</span>　老師去了學校（往那邊）。（禮貌）　<span class="mute">（接了：禮貌＋過去）</span></li><li><span lang="ja">友達は 明日 先生と 駅に 行きます。</span>　朋友明天跟老師去車站。（禮貌）　<span class="mute">（接了：禮貌）</span></li><li><span lang="ja">友達は 明日 先生と 駅に 行く？</span>　朋友明天跟老師去車站嗎？　<span class="mute">（接了：疑問）</span></li><li><span lang="ja">私は 昨日 レストランで 魚を 食べました。</span>　我昨天在餐廳吃了魚。（禮貌）　<span class="mute">（接了：禮貌）</span></li><li><span lang="ja">私は 昨日 レストランで 魚を 食べなかった。</span>　我昨天沒在餐廳吃魚。　<span class="mute">（接了：否定）</span></li><li><span lang="ja">私は 図書館で 勉強したい。</span>　我想在圖書館讀書。　<span class="mute">（接了：想…）</span></li><li><span lang="ja">私は 図書館で 勉強できない。</span>　我不能在圖書館讀書。　<span class="mute">（接了：能…＋否定）</span></li><li><span lang="ja">友達は 医者じゃない。</span>　朋友不是醫生。　<span class="mute">（接了：否定）</span></li><li><span lang="ja">友達は 医者ですか。</span>　朋友是醫生嗎？（禮貌）　<span class="mute">（接了：禮貌＋疑問）</span></li><li><span lang="ja">部屋は 静かじゃない。</span>　房間不安靜。　<span class="mute">（接了：否定）</span></li><li><span lang="ja">部屋は 静かでした。</span>　（那時）房間很安靜。（禮貌）　<span class="mute">（接了：禮貌＋過去）</span></li><li><span lang="ja">先生は 図書館に います。</span>　老師在圖書館。（禮貌）　<span class="mute">（接了：禮貌）</span></li><li><span lang="ja">先生は 図書館に いなかった。</span>　（那時）老師不在圖書館。　<span class="mute">（接了：否定＋過去）</span></li><li><span lang="ja">私は 車も ない。</span>　我車子也沒有。　<span class="mute">（接了：否定）</span></li></ul>
+
+<h2>9. 還沒做到的（我自己知道的）</h2>
+<ul><li>沒有日文老師審過；沒有真人試過（要 使用者 找人）。</li><li>「說」沒做（要麥克風）；「寫」只做到把字塊排出來。</li><li>進度、掌握度只存在這台電腦，沒跟會員帳號走；首頁看不到 J 的進度。</li><li>複習只有隔天一種間隔，沒有照記憶曲線排。</li><li>句子世界：動作 27 個、形容 30 個放得進句子（其他的配法還沒整理）；「高い、貸す、帰る、忘れる、持つ」因為中文拼不順先不放；沒有原因、修飾語那一格；中文遇到複雜組合還是生硬。</li><li>進階擴充 15 種、暫不納入 3 種意思沒有排進站（刻意的，標準寫在 data.jsinc 的 JLEVELS）。</li><li>B1 第四種詞「口氣」55 句沒進 J。手機還沒檢查（玩法靠滑鼠停留）。</li><li><b>畫面上沒有告訴人「先按哪裡、後按哪裡」</b>（12/06 新加）：使用者自己試的時候指出，一頁分成很多區（左邊的世界和站、上面選詞那一排、中間的句子和按鈕、左下的工具），操作順序只寫在「？」說明裡，新手只能自己摸索。這一點還沒做，正在重新規劃。</li></ul>
+
+<h2>10. 想請你特別看的</h2>
+<ol>
+<li>「る 前面是 i、e 的音 → 多半是拿掉型」這條規則，對還不會念假名的人教得動嗎？應該先教假名的音嗎？</li>
+<li>小考的錯選項（食べらない、読ない、寒いない、便利くない…）會不會反而讓人記住錯的？</li>
+<li>句子世界的小字：は／も／が、を／も、に／へ 給初學者選，中文寫成「也」「是…」「往那邊」對不對？「が＝是…」會不會太早？</li>
+<li>「連續答對三題算穩」「錯題要再對兩次」「隔天複習」夠不夠？最少要加什麼才算有複習？</li>
+<li>32 種意思的分級、256 個詞的語意分類，有沒有你不同意的？</li>
+<li>第 9 節的不足，哪幾件一定要在給真的初學者試之前補？</li>
+<li>（12/06 新加）畫面上該怎麼引導一個零基礎的人「現在按這裡、按完換那裡」？第 11 節的畫面 8 是區域最多的一頁，請直接講你會怎麼排。</li>
+</ol>
+
+<h2 id="shots">11. 實際畫面（9 張截圖）</h2>
+<p class="mute">使用者的螢幕大小（1904×940）。點圖可以看原尺寸。</p>
+<figure><a href="p1.png"><img src="p1.png" alt="畫面1　動詞世界第1站・接上否定" width="1904" height="940" loading="lazy"></a><figcaption>畫面1　動詞世界第1站・接上否定</figcaption></figure>
+<figure><a href="p2.png"><img src="p2.png" alt="畫面2　第3站・換詞之前先猜" width="1904" height="940" loading="lazy"></a><figcaption>畫面2　第3站・換詞之前先猜</figcaption></figure>
+<figure><a href="p3.png"><img src="p3.png" alt="畫面3　第3站・小考・答錯會講原因" width="1904" height="940" loading="lazy"></a><figcaption>畫面3　第3站・小考・答錯會講原因</figcaption></figure>
+<figure><a href="p4.png"><img src="p4.png" alt="畫面4　第3站・小考・自己把字排出來" width="1904" height="940" loading="lazy"></a><figcaption>畫面4　第3站・小考・自己把字排出來</figcaption></figure>
+<figure><a href="p5.png"><img src="p5.png" alt="畫面5　第7站・怎麼看出是哪一型" width="1904" height="940" loading="lazy"></a><figcaption>畫面5　第7站・怎麼看出是哪一型</figcaption></figure>
+<figure><a href="p6.png"><img src="p6.png" alt="畫面6　詞庫・照意思分" width="1904" height="940" loading="lazy"></a><figcaption>畫面6　詞庫・照意思分</figcaption></figure>
+<figure><a href="p7.png"><img src="p7.png" alt="畫面7　連接世界第3站・按鈕寫用法・上面是完整說明" width="1904" height="940" loading="lazy"></a><figcaption>畫面7　連接世界第3站・按鈕寫用法・上面是完整說明</figcaption></figure>
+<figure><a href="p8.png"><img src="p8.png" alt="畫面8　句子世界第7站・骨架・小字・跟誰" width="1904" height="940" loading="lazy"></a><figcaption>畫面8　句子世界第7站・骨架・小字・跟誰</figcaption></figure>
+<figure><a href="p9.png"><img src="p9.png" alt="畫面9　學習紀錄" width="1904" height="940" loading="lazy"></a><figcaption>畫面9　學習紀錄</figcaption></figure>
+
+<h2>附錄一：你對 v2 的回饋（使用者貼給我的原文）</h2>
+<pre>我的整體判斷是：
+
+Claude 這次不是只做出五個分頁的外觀，而是已經把 J 小宇宙的主要學習架構做出來了。但它目前比較像一套「有引導的日文變化展示與組句練習」，還不能算完成你原本想要的互動式日語學習世界。
+
+我認為這次有實質進步，不能說它偷懶；但也有幾個重要缺口，尤其是「學生到底有沒有學會」和「五個世界是否真正連成一套能力」。
+一、做得好的地方：這次有真正理解你的核心要求
+我看到五個值得肯定的成果。
+
+1. B1 的玩法保留下來了。
+
+這是很重要的一點。J 沒有重新發明一套點選式教學，而是把 B1 原有的操作方式放進外殼：
+- 滑鼠移過去，日文就產生變化。
+- 新舊句子逐層疊起來。
+- 顏色標示尾巴改變的位置。
+- 換一個詞，保留原本的意思繼續比較。
+- 有些站加入「先猜，再看答案」。
+這些正是你原本認可的互動特色。Claude 這次沒有把它丟掉。
+
+2. 他真的把「詞」和「規則」分開了。
+
+目前資料庫有 256 個詞：
+類別    數量
+動詞    111
+形容詞    75
+名詞    70
+合計    256
+
+這代表未來增加一個動詞，不需要重新製作一個動詞世界。
+
+這是正確的系統方向。
+
+3. 五個世界已經有具體學習內容。
+J 小宇宙目前的規模
+5
+個學習世界
+
+34
+個學習站
+
+256
+個詞彙
+
+32
+種意思／文法零件
+
+
+
+世界    站數    學習內容
+動詞    10    動詞變化、接續
+形容詞    7    形容詞變化
+名詞    4    名詞與判斷句
+連接    7    助詞及詞語關係
+句子    6    完整句子組合
+
+
+這已經不是只有幾個示範頁面，而是有一套可以繼續擴充的內容骨架。
+
+4. 他開始照顧學習進度。
+
+每站有目標句，完成後可以進入下一站，也可以回去重玩；部分新詞會先讓學生猜尾巴怎麼變。
+
+這比原本 B1 把所有東西一次攤開，更符合你想要的入門體驗。
+
+5. 他有把自己的不足列出來。
+
+這點我認為值得注意。他沒有把所有功能都宣稱完成，而是列出 12 項不足，包括沒有標注漢字讀音、沒有錯題複習、句子世界不能自由取詞等。
+
+這使得我們可以比較準確地判斷完成程度，而不是只看畫面有多少功能。
+
+以上是根據規劃文件及其中由程式資料整理出的內容判斷。
+J小宇宙_實質規劃_v1.html
+
+
+二、我認為最嚴重的五個問題
+這部分比功能數量更重要。
+1. 動詞世界有教變化，卻沒有教學生如何辨認變化規則
+例如：
+- 食べる：尾巴拿掉。
+- 書く：尾巴換字。
+- する、来る：特殊變化。
+這個順序基本合理。
+
+但學生學完之後，遇到一個沒看過的動詞，怎麼知道它屬於哪一種？
+
+文件自己也承認：沒有教「怎麼看出一個詞是哪一型」。
+
+這是很大的缺口。
+
+因為真正的能力不是記住：
+書く → 書かない
+
+而是看到「読む」，知道它也應該怎麼變；看到「帰る」，又知道它雖然以る結尾，卻不是食べる那種變化。
+
+應該補一個「辨認詞的變化類型」的學習站。
+
+否則學生只是記住示範，而沒有真正掌握規則。
+2. 句子世界還沒有真正把四個世界連起來
+這是我認為目前最值得優先修改的地方。
+
+規劃原本希望：
+
+動詞、形容詞、名詞、助詞，最後可以互相組合。
+
+但實際上，句子世界的詞彙是固定的小清單，每個位置大約只有 3～7 個詞。
+
+助詞則由系統自動貼上。
+
+例如學生選擇「誰做什麼」，系統自動替他放入 は、を。
+
+這樣學生確實可以組成句子，但他沒有真正操作助詞，也沒有充分運用前面連接世界學到的東西。
+
+這會造成一個問題：
+
+學生在前面學了七站助詞，到了句子世界，卻不需要自己決定助詞。
+
+這兩個世界在功能上仍然是分開的。
+
+我的建議不是把所有助詞都交給零基礎者自由選，而是先由系統提供正確選項，再逐步讓學生自己選擇、比較。
+3. 32 種意思，很多只存在資料庫，沒有進入探索世界
+文件第 8 節列出 32 種意思。
+
+但其中有不少沒有任何一站安排，例如：
+- 已經
+- 還
+- 可以
+- 不可以
+- 必須
+- 最好
+- 被人……
+- 讓人……
+它們目前只能在自由實驗室裡碰到。
+
+這不一定代表第一版必須全部教完。你原本就不希望內容太廣。
+
+問題在於：哪些是這個小宇宙的核心，哪些是刻意保留到未來？
+
+現在還沒有清楚的取捨標準。
+
+我會要求 Claude 為 32 種意思標示：
+- 第一版必學
+- 第一版選學
+- 進階擴充
+- 暫不納入
+不要讓它們只是有資料、卻沒有學習定位。
+4. 詞彙分類還沒有真正做到你原本要求的方式
+目前動詞按變化類型分，形容詞按變化類型分，名詞分成人、東西、地方、日子和天氣、吃的喝的。
+
+這對程式判斷變化有幫助，但不完全符合學習者認識詞彙的方式。
+
+例如「本」應該可以在：
+- 東西
+- 閱讀
+- 學習用品
+等不同情境中出現。
+
+「学校」也可以出現在地點、學習、生活等分類中。
+
+我認為詞彙至少要有兩套分類：
+- 語法分類： 動詞、い形容詞、な形容詞、名詞，以及各自的變化型。
+- 語意分類： 人物、物品、地點、時間、食物、動作、性質、狀態等。
+這兩套分類不應互相取代。
+5. 目前沒有證據證明學生真的學會了
+現在的進度主要記錄：
+- 哪一站完成。
+- 哪些目標句做出來。
+- 哪些詞猜過。
+- 上次停在哪裡。
+但沒有真正記錄：
+- 哪種變化經常答錯。
+- 換新詞後是否能獨立套用規則。
+- 過幾天是否還記得。
+- 能不能看日文理解意思。
+- 能不能自己說出或寫出句子。
+這代表系統目前記錄的是「操作進度」，不是「學習掌握程度」。
+
+兩者不能畫上等號。
+
+三、34 站的順序，我怎麼看？
+我不認為需要推翻重做，但有幾個地方應該調整。
+世界    我的判斷    主要問題
+動詞 10 站    方向合理    缺少辨認變化類型
+形容詞 7 站    需要檢查    い形容詞、な形容詞的差異與特殊變化要教清楚
+名詞 4 站    需要檢查    判斷句、否定、過去、猜測的接續規則
+連接 7 站    需要重整    助詞白話解釋容易過度簡化
+句子 6 站    尚未完成    固定詞庫、助詞自動貼、自由組句不足
+
+另外，我特別提醒一個日文內容品質問題：
+
+詞庫裡有一些需要個別處理的特殊詞。例如「ある」的否定不是照一般五段動詞的規則直接變化；「いい」的變化也有特殊形式。
+
+所以不能只因為程式把詞分進某一型，就認定整套變化正確。
+
+文件雖然列出了很多日文例句，但也明確承認尚未經過日文老師審查。這是正式開放給初學者之前必須處理的風險。
+J小宇宙_實質規劃_v1.html
+
+
+四、如果我是這個專案的監督者，我會怎麼評分？
+這不是對 Claude 的程式碼品質評分，而是對這份 J v2 規劃成果的評估。
+J v2 專案評估
+是否理解你的產品理念
+9/10
+
+
+
+已掌握少量規則＋大量詞彙的核心方向
+
+學習架構完整度
+8/10
+
+
+
+五個世界、34 站已有具體內容
+
+B1 互動特色的保留
+9/10
+
+
+
+核心玩法沿用，並加入猜題與進度
+
+零基礎教學設計
+6/10
+
+
+
+有引導，但部分規則仍是直接告知
+
+詞彙與文法資料品質
+6/10
+
+
+
+分類和內容尚有缺口，日文也未經審查
+
+真正的學習成效驗證
+3/10
+
+
+
+沒有初學者測試，也缺少掌握度追蹤
+
+
+整體：架構有成果，教學尚未驗收。
+
+五、我會要求 Claude 下一步先做什麼？
+我不建議現在繼續增加詞彙或增加站數。
+
+目前最需要的是把已有的架構做紮實。
+
+優先順序如下：
+優先級    工作    原因
+1    審查 34 站的日文、中文、接續和猜題    避免錯誤教學
+2    補上動詞、形容詞的類型辨認    從記憶例子提升到掌握規則
+3    改善句子世界與連接世界的連動    讓五個世界真正合在一起
+4    建立詞彙語意分類    讓大量詞彙能被合理使用
+5    加入錯題紀錄與複習    從操作進度走向學習進度
+6    找真正零基礎的人測試    確認他們是否理解操作和規則
+
+尤其第 1、3、6 項，我認為不能省略。
+
+最後，我對這次成果的看法
+我認為這次 Claude 終於開始做對一件事：
+
+它不再把日語學習當成一堆文法章節，而是嘗試把日文拆成可以操作的材料、規則和組合。
+
+這個方向值得繼續。
+
+但我不會因為它完成了 34 站，就認定這是一套完整的日語學習系統。
+
+我認為目前最大的問題是：
+
+它已經讓學生可以操作日文，但還沒有充分證明學生能把操作中看到的規律，轉化成自己真正會用的能力。
+
+這是下一階段應該集中解決的事情。
+
+另外，這份文件是規劃與程式資料的整理報告，不是我對 J v2 實際畫面、滑鼠互動和手機操作的完整實測。因此，以上是內容架構和教學設計的評估，不是最終使用者驗收。</pre>
+<h2>附錄二：兩大段規劃原文（使用者最早貼給我的，是你先前寫的）</h2>
+<h3>第一段：五個層次</h3><pre>我會分成 **五個層次**。核心原則是：不要讓初學者一次面對所有詞彙和所有組合規則，而是讓他從「想表達什麼」開始，一層一層進入。
+
+你現在的畫面，其實混合了三種不同的東西：
+
+1. **詞彙**：學生、食べる、学校、青い。
+2. **文法零件**：否定、過去、疑問、禮貌。
+3. **句子組合規則**：哪些詞可以接在一起、接上去之後意思如何改變。
+
+這三者應該分開管理，再讓它們互相組合。
+
+## **一、我建議的五層架構**
+
+## **第 1 層：我要表達什麼？**
+
+先從人的表達意圖出發
+
+做一件事
+
+描述狀態
+
+表示存在
+
+表達想法
+
+詢問事情
+
+否定事情
+
+## **第 2 層：我要組成哪一種句子？**
+
+先選句子的基本結構
+
+- 誰做什麼
+- 誰是什麼
+- 誰在哪裡
+- 誰有什麼
+- 誰怎麼樣
+
+## **第 3 層：我要使用哪些詞？**
+
+從詞彙庫挑選內容
+
+人物
+
+物品
+
+地點
+
+時間
+
+食物
+
+動作
+
+性質
+
+狀態
+
+## **第 4 層：我要怎麼改變它？**
+
+這就是你目前畫面中最重要的變化零件
+
+肯定／否定
+
+現在／過去
+
+普通／禮貌
+
+陳述／疑問
+
+可能／希望
+
+主動／被動
+
+## **第 5 層：組成完整句子**
+
+操作、觀察、比較、自己組合
+
+# **私は ご飯を 食べました。**
+
+我吃了飯。
+
+這五層是學習者看到的操作順序，不代表日文句子在語法上只有這五個部分。
+
+## **二、你目前的詞彙庫，應該怎麼分類？**
+
+以第一張截圖來看，我會重新整理成以下結構：
+
+| 第一層分類 | 第二層分類        | 你的現有例子      |
+| ----- | ------------ | ----------- |
+| 人物    | 身分、關係、職業     | 學生、老師、醫者、朋友 |
+| 事物    | 日常用品、交通工具、資訊 | 本、時計、車、新聞   |
+| 地點    | 建築、公共場所、商業場所 | 學校、醫院、銀行    |
+| 時間    | 星期、日期、天氣     | 月曜日、休み、雨    |
+| 食物    | 主食、飲料、食材     | 御飯、パン、水、魚   |
+| 動作    | 移動、生活、工作、感官  | 行く、食べる、見る   |
+| 性質    | 顏色、大小、溫度、感受  | 青い、大きい、暑い   |
+| 狀態    | 情緒、能力、特徵     | 嫌い、元気、上手    |
+
+這裡有一個重要區別：
+
+**詞彙分類不等於日文文法分類。**
+
+例如「食べる」在詞彙庫裡屬於動作，但在系統內還要有動詞類別、活用規則、接續方式等資料。
+
+所以後台可以有很細的分類，但初學者不需要一開始就看到這些專業分類。
+
+## **三、第二張截圖的操作區，我會怎麼改？**
+
+目前畫面有很多小框框，裡面混合了「否定、疑問、時間、客氣、原因、猜測」等概念。
+
+我不建議把它們全部平行排列。
+
+應該先分成幾個大區域：
+
+**A. 句子意思**
+
+肯定
+
+否定
+
+疑問
+
+**B. 時間**
+
+現在／未來
+
+過去
+
+**C. 說話方式**
+
+普通
+
+禮貌
+
+**D. 進階表達**
+
+可能
+
+希望
+
+原因
+
+條件
+
+推測
+
+而且，這些不是可以任意拼接的貼紙。
+
+例如：
+
+- 食べる → 食べない
+- 食べる → 食べた
+- 食べる → 食べます
+- 食べる → 食べませんでした
+
+它們有不同的變化規則。系統應該知道哪些組合合法，再讓學生透過操作理解原因。
+
+## **四、最重要的設計：不要一次開放全部詞彙**
+
+我會採取「由少到多」的開放方式。
+
+**第一階段：只有少量材料**
+
+入門
+
+先學會改變一個詞
+
+食べる
+
+行く
+
+見る
+
+## **食べる → 食べない → 食べた**
+
+**第二階段：加入句子材料**
+
+組合
+
+加入人物、物品、地點
+
+## **私は ご飯を 食べる。**
+
+**第三階段：加入更多表達**
+
+擴展
+
+加入時間、原因、對象、修飾語
+
+## **私は 昨日 レストランで ご飯を 食べました。**
+
+**第四階段：自由組合**
+
+開放完整詞彙庫，讓學生自己探索不同句型。
+
+## **五、我認為最重要的一個原則**
+
+你現在的設計有一個潛在問題：
+
+**你把「可以學的東西」全部展示出來了，但學生真正需要的是「現在可以做的事情」。**
+
+這兩者差很多。
+
+第一張截圖的詞彙庫，可以保留作為完整材料庫；但它不應該是初學者進入時看到的第一個畫面。
+
+我會把整個小宇宙分成兩個世界：
+
+- **探索世界：** 有引導、有任務、有逐步開放的材料。學生不會被大量選項淹沒。
+- **自由實驗室：** 學生熟悉之後，可以自己選詞、選變化、比較句子。
+
+這樣既不必犧牲你已經建立的大量詞彙，也不必把初學者一開始就丟進幾百個選項裡。
+
+我的建議是：**先把「食べる」做成一個完整、容易理解、可以自由操作的小宇宙，再用同樣的架構擴充其他動詞、形容詞和名詞。** 這會比先把所有詞彙分類完，再一次交給學生使用，更符合你想創造的學習體驗。</pre>
+<h3>第二段：幾個語言組合世界＋大量的詞</h3><pre>這才是整個 App 最關鍵的規劃問題。
+
+**「食べる」小宇宙完成後，不是再做一個「行く」小宇宙、再做一個「見る」小宇宙，然後一直重複。那樣會變成無止境的內容製作。**
+
+我會把整個系統設計成：
+
+**少數幾個「語言組合世界」＋大量可以放進世界裡使用的詞。**
+
+也就是說，學生學會一種組合規則後，應該能把它應用在很多不同的詞上。
+
+## **一、先把「詞」分成四個世界**
+
+**1. 動詞世界**
+
+表示動作、行為、發生的事情
+
+食べる、行く、見る、読む、買う、話す……
+
+**2. 形容詞世界**
+
+描述事物的性質、狀態
+
+大きい、青い、暑い、おいしい、きれい……
+
+**3. 名詞世界**
+
+人物、物品、地點、時間等
+
+学生、本、学校、会社、昨日、友達……
+
+**4. 連接世界**
+
+讓詞語之間產生關係，組成句子
+
+は、が、を、に、で、と、から、まで……
+
+這四個世界不是四套互不相干的課程，而是最後會連在一起。
+
+## **二、每個世界不是每個詞都重新教一次**
+
+以動詞世界為例。
+
+假設先用「食べる」教會學生：
+
+- 怎麼變成否定：食べない
+- 怎麼變成過去：食べた
+- 怎麼變成禮貌說法：食べます
+- 怎麼組合否定與過去：食べなかった
+
+接下來，學生遇到「見る」，不應該重新從頭學一次。
+
+系統應該讓他發現：
+
+**已經學會的組合方式**
+
+# **食べる**
+
+否定
+
+**食べない**
+
+過去
+
+**食べた**
+
+**換一個詞，觀察有什麼不同**
+
+# **見る**
+
+否定
+
+**見ない**
+
+過去
+
+**見た**
+
+應用已學會的規則
+
+學生開始理解：不是只會改變「食べる」，而是掌握了一種可以用在其他動詞上的變化方式。
+
+不過，這裡有一個重要的日文特性：動詞不是全部使用同一套變化規則。
+
+例如：
+
+| 類型    | 原形  | 否定   | 過去  |
+| ----- | --- | ---- | --- |
+| 一段動詞  | 食べる | 食べない | 食べた |
+| 五段動詞  | 書く  | 書かない | 書いた |
+| 不規則動詞 | する  | しない  | した  |
+
+所以動詞世界真正要教的，不是幾百個動詞，而是幾種變化規則，以及如何辨認、應用它們。
+
+## **三、詞彙庫與學習世界應該分離**
+
+這是我認為你現在的系統最需要建立的架構。
+
+## **日語知識系統**
+
+**A. 學習世界（教規則）**
+
+- 動詞組合實驗室
+- 形容詞變化實驗室
+- 名詞與判斷句實驗室
+- 助詞與句子連接實驗室
+
+互相連結
+
+**B. 詞彙資料庫（提供材料）**
+
+- 動詞：行く、食べる、見る……
+- 形容詞：高い、青い、暑い……
+- 名詞：学生、学校、本……
+- 助詞：は、が、を、に……
+
+**C. 句子實驗室（實際運用）**
+
+- 選詞
+- 選接法
+- 改變意思
+- 組成句子
+- 聽、讀、說、寫
+
+這樣的好處是：新增一個詞，不必重新製作一個學習世界；新增一種文法規則，也不必重新建立所有詞彙。
+
+## **四、那麼，幾百、幾千個詞怎麼辦？**
+
+我會採取三種不同的學習方式：
+
+| 詞彙狀態   | 學習方式         |
+| ------ | ------------ |
+| 第一次遇到  | 透過小宇宙探索、操作   |
+| 已學過的類型 | 換新詞，練習套用規則   |
+| 已熟悉的詞  | 放入句子，自由組合與複習 |
+
+例如學生學會一段動詞後，不需要再花同樣時間學「見る、起きる、開ける」的變化，而是可以透過新詞確認自己是否真的掌握規則。
+
+但詞義、讀音、使用情境，仍然需要個別學習。掌握變化規則，不等於認識所有動詞。
+
+## **五、我會怎麼安排整個 App 的製作順序？**
+
+不是依照詞彙數量，而是依照「能否建立一套可重複使用的組合能力」。
+
+1. 動詞世界：掌握動詞變化與接續。
+2. 形容詞世界：掌握い形容詞、な形容詞的變化。
+3. 名詞世界：掌握名詞與判斷句的組合。
+4. 連接世界：掌握助詞及詞語之間的關係。
+5. 句子世界：把前面四個世界的材料放在一起，自由組合。
+
+這是建議的產品開發順序，不代表日文學習者必須依此順序學習。
+
+**我想特別強調一件事：**
+
+你現在第一張截圖裡的幾百個詞，不應該變成幾百個獨立的學習單元。
+
+它們應該是這個日語世界裡可以使用的「材料」。
+
+真正值得你花時間製作的是：學生進入一個世界後，能學會一種規則；離開這個世界後，能把這種能力帶到其他詞語和句子裡。
+
+這才是這個 App 能夠從幾個互動小遊戲，逐漸長成一套日語學習系統的關鍵。</pre>
+</body></html>
